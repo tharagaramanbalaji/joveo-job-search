@@ -105,7 +105,7 @@ class ScoutRunner:
 
 def _public_values(values: dict) -> dict:
     out: dict[str, Any] = {}
-    for key in ("request", "interpretation", "plan"):
+    for key in ("request", "interpretation", "plan", "demand", "compensation", "skills", "outlook"):
         if values.get(key) is not None:
             out[key] = values[key].model_dump(mode="json")
     out["clarifications"] = [c.model_dump(mode="json") for c in values.get("clarifications", [])]

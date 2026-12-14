@@ -1,6 +1,6 @@
 """Assembles the StateGraph.
 
-Current shape (Phase 4; analysis and the brief replace ``analyse`` in Phases 5-6):
+Current shape (Phase 5; the brief is added after ``analyse`` in Phase 6):
 
     START -> intake -?-> interpret -?-> plan -> approve_plan -?-> fetch_postings -> process_postings
                           |  ^                  ^    |                 ^                   |
@@ -21,6 +21,7 @@ from langgraph.graph import END, START, StateGraph
 from app.config import Settings, get_settings
 from app.graph import routing
 from app.graph.nodes import terminal
+from app.graph.nodes.analysis import analyse_market
 from app.graph.nodes.clarification import ClarificationNodes
 from app.graph.nodes.extraction import ExtractionNodes
 from app.graph.nodes.planning import PlanningNodes
@@ -56,7 +57,7 @@ def build_graph(
     g.add_node("broaden_search", retrieval.broaden_search)
     g.add_node("start_analysis", extraction.start_analysis)
     g.add_node("extract_skill_batch", extraction.extract_skill_batch)
-    g.add_node("analyse", terminal.analyse_placeholder)
+    g.add_node("analyse", analyse_market)
     g.add_node("no_data", terminal.no_data)
     g.add_node("fail", terminal.fail)
     g.add_node("cancel", terminal.cancel)

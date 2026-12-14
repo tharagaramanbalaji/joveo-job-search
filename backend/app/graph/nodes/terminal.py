@@ -38,8 +38,3 @@ def no_data(state: ScoutState) -> dict:
         "stage": "no_data",
         "errors": [f"No relevant job postings were found for {where} after {rounds} search round(s). {detail}"],
     }
-
-
-def analyse_placeholder(state: ScoutState) -> dict:
-    """Replaced in Phases 4-6 by relevance, extraction, analysis and the brief."""
-    return {"stage": "analyse", "status": RunStatus.COMPLETED}

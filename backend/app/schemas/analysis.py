@@ -20,12 +20,15 @@ class EmployerCount(BaseModel):
 
 
 class DemandAnalysis(BaseModel):
+    window_days: int = Field(..., description="Date window of the last search round")
+    api_reported_total: int | None = Field(None, description="Matches the jobs API reported for the core title (before relevance filtering)")
     relevant_postings: int
     unique_employers: int
     unique_records: int
     duplicates_removed: int
     postings_last_7_days: int
     postings_last_30_days: int
+    unknown_dates: int = 0
     median_age_days: float | None = None
     top_employers: list[EmployerCount] = Field(default_factory=list)
     top_employer_share: float | None = Field(None, description="Share of postings from the top 5 employers")
@@ -48,9 +51,10 @@ class CompensationAnalysis(BaseModel):
     currency: str
     period: str = "year"
     total_postings: int
+    disclosed_any: int = Field(0, description="Postings where the employer states any pay (usable or not)")
     disclosed: SalaryStats
     predicted: SalaryStats
-    disclosure_rate: float
+    disclosure_rate: float = Field(..., description="disclosed_any / total_postings")
     excluded_count: int = 0
     exclusion_notes: list[str] = Field(default_factory=list)
     confidence: ConfidenceAssessment
@@ -58,6 +62,7 @@ class CompensationAnalysis(BaseModel):
 
 class SkillStat(BaseModel):
     skill: str
+    kind: str = "technical"
     postings: int
     share: float
     variants_seen: list[str] = Field(default_factory=list)
@@ -68,6 +73,7 @@ class SkillAnalysis(BaseModel):
     postings_analysed: int
     postings_with_skills: int
     top_skills: list[SkillStat] = Field(default_factory=list)
+    top_domain_knowledge: list[SkillStat] = Field(default_factory=list)
     failed_posting_ids: list[str] = Field(default_factory=list)
     confidence: ConfidenceAssessment
 
@@ -75,7 +81,7 @@ class SkillAnalysis(BaseModel):
 class OutlookSignal(BaseModel):
     name: str
     value: str
-    points_to: OutlookLabel | None = None
+    points: int = Field(0, description="Contribution to the outlook score: -1 easier ... +2 harder")
     note: str = ""
 
 

@@ -105,6 +105,9 @@ class ScoutState(TypedDict, total=False):
     """Postings whose extraction failed after retries; excluded from skill stats and disclosed."""
 
     # ---- Analysis (all computed in Python) ---------------------------------------------------
+    sample_sufficient: bool
+    """True if relevant postings reached the plan's minimum; otherwise findings are downgraded."""
+
     demand: DemandAnalysis | None
     compensation: CompensationAnalysis | None
     skills: SkillAnalysis | None
