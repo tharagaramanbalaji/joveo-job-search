@@ -64,7 +64,7 @@ def volume_signal(demand: DemandAnalysis) -> OutlookSignal:
         points, note = 0, f"{VOLUME_LOW}-{VOLUME_HIGH - 1} a month: moderate demand"
     else:
         points, note = -1, f"< {VOLUME_LOW} a month: low demand"
-    return OutlookSignal(name="Posting volume", value=f"~{monthly} postings / 30 days (API total, title match)", points=points, note=note)
+    return OutlookSignal(name="Posting volume", value=f"~{monthly} postings / 30 days (API total for the core search)", points=points, note=note)
 
 
 def competition_signal(demand: DemandAnalysis) -> OutlookSignal:

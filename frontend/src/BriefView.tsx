@@ -325,7 +325,7 @@ function DemandPay({ brief }: { brief: MarketBrief }) {
           {d.relevant_postings} postings
           {d.api_reported_total != null && (
             <span className="block text-[13px] text-muted">
-              The jobs API listed {d.api_reported_total} title matches over {d.api_total_window_days ?? d.window_days} days
+              The jobs API listed {d.api_reported_total} matches over {d.api_total_window_days ?? d.window_days} days
             </span>
           )}
         </Row>

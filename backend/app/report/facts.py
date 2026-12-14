@@ -102,7 +102,7 @@ def build_facts(
     where = plan.city if plan.location_scope == "city" else (plan.region or plan.city)
     facts: list[Fact] = []
 
-    volume = (f"The jobs API reported {demand.api_reported_total} postings titled '{plan.role}' in {where} "
+    volume = (f"The jobs API reported {demand.api_reported_total} postings matching '{plan.role}' in {where} "
               f"over the last {demand.api_total_window_days or demand.window_days} days. " if demand.api_reported_total is not None else "")
     facts.append(Fact(
         "demand_volume", "demand",

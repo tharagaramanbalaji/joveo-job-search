@@ -68,7 +68,7 @@ def render_markdown(b: MarketBrief) -> str:
         "### Demand",
         "",
         f"- Relevant postings: {d.relevant_postings} (API reported {d.api_reported_total if d.api_reported_total is not None else 'n/a'} "
-        f"title matches over {d.api_total_window_days or d.window_days} days); repeat sightings removed: {d.duplicates_removed}",
+        f"matches for the core search over {d.api_total_window_days or d.window_days} days); repeat sightings removed: {d.duplicates_removed}",
         f"- Employers: {d.unique_employers}; top 5 share {pct(d.top_employer_share)}",
         f"- Posted in the last 7 days: {d.postings_last_7_days}; median age {d.median_age_days if d.median_age_days is not None else 'n/a'} days",
     ]

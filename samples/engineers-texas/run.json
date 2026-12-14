@@ -1,0 +1,191 @@
+{
+  "status": "completed",
+  "request": {
+    "raw_text": "Find engineers in Texas",
+    "role": null,
+    "location": null,
+    "seniority": null,
+    "work_arrangement": null,
+    "number_of_hires": null,
+    "currency": null,
+    "additional_context": null
+  },
+  "pauses": [
+    {
+      "pause": {
+        "type": "clarification",
+        "round": 1,
+        "max_rounds": 2,
+        "reasons": [
+          "The role 'engineers' is too broad and spans unrelated disciplines.",
+          "The location 'Texas' is a state, not a single city."
+        ],
+        "questions": [
+          {
+            "id": "role_discipline",
+            "field": "role",
+            "question": "What specific engineering discipline are you hiring for?",
+            "options": [
+              "Software Engineer",
+              "Civil Engineer",
+              "Mechanical Engineer",
+              "Electrical Engineer",
+              "Data Engineer"
+            ]
+          },
+          {
+            "id": "city",
+            "field": "location",
+            "question": "Which city in Texas would you like to search in, or do you want the whole state?",
+            "options": [
+              "Austin",
+              "Dallas",
+              "Houston",
+              "San Antonio",
+              "Whole State of Texas"
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "answers": {
+          "role_discipline": "Software Engineer",
+          "city": "Austin"
+        }
+      }
+    },
+    {
+      "pause": {
+        "type": "plan_approval",
+        "plan": {
+          "role": "Software Engineer",
+          "title_variants": [
+            "Software Engineer",
+            "Software Developer",
+            "Full Stack Engineer",
+            "Backend Engineer",
+            "Frontend Engineer"
+          ],
+          "city": "Austin",
+          "location_scope": "city",
+          "region": null,
+          "country_code": "us",
+          "max_days_old": 30,
+          "target_postings": 50,
+          "min_relevant_postings": 30,
+          "max_retries": 2,
+          "exclude_terms": [
+            "Manager",
+            "Director",
+            "Intern",
+            "Principal",
+            "Staff",
+            "Lead"
+          ],
+          "currency": "USD",
+          "assumptions": [
+            "Country is United States based on Austin, Texas",
+            "User selected Austin, overriding the broader Texas region for the city search",
+            "Any seniority level is acceptable as requested",
+            "Location is strictly Austin, Texas"
+          ],
+          "strategy": "The search will focus on core software engineering titles while filtering out management, intern, and executive positions to capture a broad yet accurate representation of the active talent market in Austin. If fewer than 30 relevant postings are found, broaden up to 2 times (more title variants, older postings, wider radius) without leaving Austin."
+        },
+        "revision": 0
+      },
+      "answer": {
+        "approved": true
+      }
+    }
+  ],
+  "plan": {
+    "role": "Software Engineer",
+    "title_variants": [
+      "Software Engineer",
+      "Software Developer",
+      "Full Stack Engineer",
+      "Backend Engineer",
+      "Frontend Engineer"
+    ],
+    "city": "Austin",
+    "location_scope": "city",
+    "region": null,
+    "country_code": "us",
+    "max_days_old": 30,
+    "target_postings": 50,
+    "min_relevant_postings": 30,
+    "max_retries": 2,
+    "exclude_terms": [
+      "Manager",
+      "Director",
+      "Intern",
+      "Principal",
+      "Staff",
+      "Lead"
+    ],
+    "currency": "USD",
+    "assumptions": [
+      "Country is United States based on Austin, Texas",
+      "User selected Austin, overriding the broader Texas region for the city search",
+      "Any seniority level is acceptable as requested",
+      "Location is strictly Austin, Texas"
+    ],
+    "strategy": "The search will focus on core software engineering titles while filtering out management, intern, and executive positions to capture a broad yet accurate representation of the active talent market in Austin. If fewer than 30 relevant postings are found, broaden up to 2 times (more title variants, older postings, wider radius) without leaving Austin."
+  },
+  "search_attempts": [
+    {
+      "round": 0,
+      "started_at": "2026-12-14T18:37:55.117329Z",
+      "max_days_old": 30,
+      "broadening": [],
+      "tool_calls": [
+        {
+          "query": "Software Engineer",
+          "page": 1,
+          "max_days_old": 30,
+          "source": "fallback",
+          "provider": "jooble",
+          "cached": true,
+          "returned": 30,
+          "total_available": 3309,
+          "error": null
+        },
+        {
+          "query": "Software Developer",
+          "page": 1,
+          "max_days_old": 30,
+          "source": "fallback",
+          "provider": "jooble",
+          "cached": false,
+          "returned": 30,
+          "total_available": 3309,
+          "error": null
+        },
+        {
+          "query": "Full Stack Engineer",
+          "page": 1,
+          "max_days_old": 30,
+          "source": "fallback",
+          "provider": "jooble",
+          "cached": false,
+          "returned": 30,
+          "total_available": 1964,
+          "error": null
+        }
+      ],
+      "llm_rationale": null,
+      "raw_records": 90,
+      "duplicates": 15,
+      "excluded": {
+        "older than 30 days": 6
+      },
+      "new_unique_postings": 69,
+      "relevant_after_round": 49
+    }
+  ],
+  "postings_collected": 69,
+  "relevant_postings": 49,
+  "errors": [
+    "Round 0: the model could not choose searches (GoogleRateLimitError); used the plan's titles"
+  ]
+}

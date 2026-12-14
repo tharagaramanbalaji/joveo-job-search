@@ -1,0 +1,206 @@
+{
+  "status": "completed",
+  "request": {
+    "raw_text": null,
+    "role": "Data Analyst",
+    "location": "Bangalore",
+    "seniority": null,
+    "work_arrangement": null,
+    "number_of_hires": null,
+    "currency": null,
+    "additional_context": null
+  },
+  "pauses": [
+    {
+      "pause": {
+        "type": "plan_approval",
+        "plan": {
+          "role": "Data Analyst",
+          "title_variants": [
+            "Data Analyst",
+            "Business Data Analyst",
+            "Data Analytics Specialist",
+            "MIS Analyst",
+            "BI Analyst"
+          ],
+          "city": "Bangalore",
+          "location_scope": "city",
+          "region": null,
+          "country_code": "in",
+          "max_days_old": 30,
+          "target_postings": 50,
+          "min_relevant_postings": 30,
+          "max_retries": 2,
+          "exclude_terms": [
+            "Senior",
+            "Lead",
+            "Principal",
+            "Junior",
+            "Intern",
+            "Manager"
+          ],
+          "currency": "INR",
+          "assumptions": [
+            "Inferred country India (code: 'in') from city Bangalore",
+            "Bangalore market uses standard global titles for data analytics",
+            "Any seniority implies combining multiple experience levels"
+          ],
+          "strategy": "Search for postings with core Data Analyst titles while filtering out senior, junior, and managerial variants to capture the general market accurately. If fewer than 30 relevant postings are found, broaden up to 2 times (more title variants, older postings, wider radius) without leaving Bangalore."
+        },
+        "revision": 0
+      },
+      "answer": {
+        "approved": true
+      }
+    }
+  ],
+  "plan": {
+    "role": "Data Analyst",
+    "title_variants": [
+      "Data Analyst",
+      "Business Data Analyst",
+      "Data Analytics Specialist",
+      "MIS Analyst",
+      "BI Analyst"
+    ],
+    "city": "Bangalore",
+    "location_scope": "city",
+    "region": null,
+    "country_code": "in",
+    "max_days_old": 30,
+    "target_postings": 50,
+    "min_relevant_postings": 30,
+    "max_retries": 2,
+    "exclude_terms": [
+      "Senior",
+      "Lead",
+      "Principal",
+      "Junior",
+      "Intern",
+      "Manager"
+    ],
+    "currency": "INR",
+    "assumptions": [
+      "Inferred country India (code: 'in') from city Bangalore",
+      "Bangalore market uses standard global titles for data analytics",
+      "Any seniority implies combining multiple experience levels"
+    ],
+    "strategy": "Search for postings with core Data Analyst titles while filtering out senior, junior, and managerial variants to capture the general market accurately. If fewer than 30 relevant postings are found, broaden up to 2 times (more title variants, older postings, wider radius) without leaving Bangalore."
+  },
+  "search_attempts": [
+    {
+      "round": 0,
+      "started_at": "2026-12-14T18:33:11.153305Z",
+      "max_days_old": 30,
+      "broadening": [],
+      "tool_calls": [
+        {
+          "query": "Data Analyst",
+          "page": 1,
+          "max_days_old": 30,
+          "source": "fallback",
+          "provider": "adzuna",
+          "cached": false,
+          "returned": 50,
+          "total_available": 60,
+          "error": null
+        },
+        {
+          "query": "Business Data Analyst",
+          "page": 1,
+          "max_days_old": 30,
+          "source": "fallback",
+          "provider": "adzuna",
+          "cached": false,
+          "returned": 2,
+          "total_available": 2,
+          "error": null
+        },
+        {
+          "query": "Data Analytics Specialist",
+          "page": 1,
+          "max_days_old": 30,
+          "source": "fallback",
+          "provider": "adzuna",
+          "cached": false,
+          "returned": 1,
+          "total_available": 1,
+          "error": null
+        }
+      ],
+      "llm_rationale": null,
+      "raw_records": 53,
+      "duplicates": 2,
+      "excluded": {},
+      "new_unique_postings": 51,
+      "relevant_after_round": 25
+    },
+    {
+      "round": 1,
+      "started_at": "2026-12-14T18:33:28.349359Z",
+      "max_days_old": 60,
+      "broadening": [
+        "Date range extended from 30 to 60 days",
+        "Additional related job titles allowed",
+        "Location unchanged: Bangalore"
+      ],
+      "tool_calls": [
+        {
+          "query": "Data Analyst",
+          "page": 1,
+          "max_days_old": 60,
+          "source": "fallback",
+          "provider": null,
+          "cached": false,
+          "returned": 0,
+          "total_available": null,
+          "error": "auth: Adzuna call budget used up (25 calls); not calling the API; Jooble rejected the credentials or the quota is used up (HTTP 403)"
+        }
+      ],
+      "llm_rationale": null,
+      "raw_records": 0,
+      "duplicates": 0,
+      "excluded": {},
+      "new_unique_postings": 0,
+      "relevant_after_round": 25
+    },
+    {
+      "round": 2,
+      "started_at": "2026-12-14T18:33:33.959393Z",
+      "max_days_old": 90,
+      "broadening": [
+        "Date range extended from 60 to 90 days",
+        "Additional related job titles allowed",
+        "Location unchanged: Bangalore"
+      ],
+      "tool_calls": [
+        {
+          "query": "Data Analyst",
+          "page": 1,
+          "max_days_old": 90,
+          "source": "fallback",
+          "provider": null,
+          "cached": false,
+          "returned": 0,
+          "total_available": null,
+          "error": "auth: Adzuna call budget used up (25 calls); not calling the API; Jooble rejected the credentials or the quota is used up (HTTP 403)"
+        }
+      ],
+      "llm_rationale": null,
+      "raw_records": 0,
+      "duplicates": 0,
+      "excluded": {},
+      "new_unique_postings": 0,
+      "relevant_after_round": 25
+    }
+  ],
+  "postings_collected": 51,
+  "relevant_postings": 25,
+  "errors": [
+    "Round 0: the model could not choose searches (GoogleRateLimitError); used the plan's titles",
+    "Round 1: the model could not choose searches (GoogleRateLimitError); used the plan's titles",
+    "Jobs API: Adzuna call budget used up (25 calls); not calling the API; Jooble rejected the credentials or the quota is used up (HTTP 403)",
+    "Round 2: the model could not choose searches (GoogleRateLimitError); used the plan's titles",
+    "Jobs API: Adzuna call budget used up (25 calls); not calling the API; Jooble rejected the credentials or the quota is used up (HTTP 403)"
+  ]
+}

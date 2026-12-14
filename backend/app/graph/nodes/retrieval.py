@@ -189,8 +189,11 @@ class RetrievalNodes:
         for args in calls:
             record = ToolCallRecord(query=args.query, page=args.page, max_days_old=days, source=source)
             try:
+                # Plan exclusions are NOT sent to the API: Adzuna's what_exclude matches the whole
+                # description, so "Manager" dropped any posting that mentions a manager. They are
+                # applied to titles in the relevance step instead (processing/relevance.py).
                 result = self.search_tool.invoke(
-                    {**args.model_dump(), "where": plan.city, "country": plan.country_code, "exclude": plan.exclude_terms}
+                    {**args.model_dump(), "where": plan.city, "country": plan.country_code, "exclude": None}
                 )
                 record.returned = len(result["results"])
                 record.total_available = result["count"]

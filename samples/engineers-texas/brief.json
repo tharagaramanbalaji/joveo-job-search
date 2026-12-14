@@ -1,0 +1,882 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-14T18:38:48.687034Z",
+  "thread_id": "1ef85d44-1648-4d9d-9717-b810096f10ba",
+  "request": {
+    "raw_text": "Find engineers in Texas",
+    "role": null,
+    "location": null,
+    "seniority": null,
+    "work_arrangement": null,
+    "number_of_hires": null,
+    "currency": null,
+    "additional_context": null
+  },
+  "plan": {
+    "role": "Software Engineer",
+    "title_variants": [
+      "Software Engineer",
+      "Software Developer",
+      "Full Stack Engineer",
+      "Backend Engineer",
+      "Frontend Engineer"
+    ],
+    "city": "Austin",
+    "location_scope": "city",
+    "region": null,
+    "country_code": "us",
+    "max_days_old": 30,
+    "target_postings": 50,
+    "min_relevant_postings": 30,
+    "max_retries": 2,
+    "exclude_terms": [
+      "Manager",
+      "Director",
+      "Intern",
+      "Principal",
+      "Staff",
+      "Lead"
+    ],
+    "currency": "USD",
+    "assumptions": [
+      "Country is United States based on Austin, Texas",
+      "User selected Austin, overriding the broader Texas region for the city search",
+      "Any seniority level is acceptable as requested",
+      "Location is strictly Austin, Texas"
+    ],
+    "strategy": "The search will focus on core software engineering titles while filtering out management, intern, and executive positions to capture a broad yet accurate representation of the active talent market in Austin. If fewer than 30 relevant postings are found, broaden up to 2 times (more title variants, older postings, wider radius) without leaving Austin."
+  },
+  "summary": "Employer demand for Software Engineer roles in Austin is high, backed by 3309 total API postings and 49 relevant postings across 36 employers. Pay disclosure is available in 21 of 49 relevant postings, showing a median salary of $150,500 a year. The market outlook is rated as Hard to fill.",
+  "insights": [
+    {
+      "fact_id": "demand_volume",
+      "dimension": "demand",
+      "finding": "The jobs API reported 3309 postings matching 'Software Engineer' in Austin over the last 30 days. Of 69 postings retrieved, 49 were judged relevant to the role.",
+      "confidence": "High",
+      "supporting_postings": 49,
+      "evidence": [
+        "jbl_-1720556468330157867",
+        "jbl_-2715200700239745112",
+        "jbl_-3267760815548741889",
+        "jbl_-3382288593253356518",
+        "jbl_-3937754458345162550",
+        "jbl_-4309619309176512029",
+        "jbl_-4661107827667776196",
+        "jbl_-4856364712579076753",
+        "jbl_-4897960553405034130",
+        "jbl_-5210502520413047316"
+      ],
+      "caveat": null
+    },
+    {
+      "fact_id": "demand_employers",
+      "dimension": "demand",
+      "finding": "36 different employers are hiring; the top 5 account for 31% of relevant postings. The most active employers are Apple Inc (7), eBay (2), and Neuralink (2).",
+      "confidence": "High",
+      "supporting_postings": 49,
+      "evidence": [
+        "jbl_-1720556468330157867",
+        "jbl_-3267760815548741889",
+        "jbl_-3937754458345162550",
+        "jbl_-6297973265917973268",
+        "jbl_-694568918701364746",
+        "jbl_4596448264734667071",
+        "jbl_7778489057389455447",
+        "jbl_-4661107827667776196",
+        "jbl_-590451519451201487",
+        "jbl_-4856364712579076753"
+      ],
+      "caveat": null
+    },
+    {
+      "fact_id": "demand_recency",
+      "dimension": "demand",
+      "finding": "21 of 49 dated postings appeared in the last 7 days with a median age of 11.4 days, though results arrive newest first so the sample leans recent.",
+      "confidence": "High",
+      "supporting_postings": 49,
+      "evidence": [],
+      "caveat": "Results arrive newest first, so the sample leans recent."
+    },
+    {
+      "fact_id": "demand_seniority",
+      "dimension": "demand",
+      "finding": "22 postings state a level, consisting of 19 senior, 1 entry, 1 mid, and 1 lead.",
+      "confidence": "High",
+      "supporting_postings": 22,
+      "evidence": [],
+      "caveat": null
+    },
+    {
+      "fact_id": "pay_disclosed",
+      "dimension": "compensation",
+      "finding": "21 of 49 relevant postings state a salary, and across 16 usable salaries the median is $150,500 a year with the middle half running $130,850 to $169,288.",
+      "confidence": "High",
+      "supporting_postings": 16,
+      "evidence": [
+        "jbl_-8955437673082375071",
+        "jbl_4593935706514350472",
+        "jbl_-5563990081603410511",
+        "jbl_-8714778607519633931",
+        "jbl_-4661107827667776196",
+        "jbl_-590451519451201487",
+        "jbl_-3382288593253356518",
+        "jbl_-4309619309176512029",
+        "jbl_4808486268905084563",
+        "jbl_8438458895032760986"
+      ],
+      "caveat": "Hourly rate excluded (no defensible annual conversion)"
+    },
+    {
+      "fact_id": "skills_top",
+      "dimension": "skills",
+      "finding": "21 of 49 postings named at least one tool or skill, led by Java (5), backend (2), Kubernetes (2), iOS (1), Multi-agent systems (1), and Spring Boot (1). Descriptions are short snippets, so these counts are lower bounds.",
+      "confidence": "Medium",
+      "supporting_postings": 21,
+      "evidence": [
+        "jbl_-4661107827667776196",
+        "jbl_-6929678556319951320",
+        "jbl_6536705332223724218",
+        "jbl_6631173831808564024",
+        "jbl_8438458895032760986",
+        "jbl_-3267760815548741889",
+        "jbl_3007028106151699649",
+        "jbl_-4897960553405034130",
+        "jbl_2539988318126065633"
+      ],
+      "caveat": "Descriptions are short snippets, so these counts are lower bounds."
+    },
+    {
+      "fact_id": "skills_domain",
+      "dimension": "skills",
+      "finding": "Domain knowledge is requested in 4 postings, specifically for AI (2), Computer Science (1), and Infrastructure Software Development (1).",
+      "confidence": "Medium",
+      "supporting_postings": 4,
+      "evidence": [],
+      "caveat": null
+    },
+    {
+      "fact_id": "outlook",
+      "dimension": "outlook",
+      "finding": "The outlook is Hard to fill with a score of 4, driven by posting volume, employer competition, and the high proportion of senior and lead requirements.",
+      "confidence": "High",
+      "supporting_postings": 49,
+      "evidence": [],
+      "caveat": "Measures employer demand from postings, not how many candidates exist."
+    }
+  ],
+  "recommendations": {
+    "job_title": "Software Engineer",
+    "salary_band": {
+      "currency": "USD",
+      "period": "year",
+      "low": 130850.0,
+      "high": 169288.0,
+      "basis": "Employer-disclosed salaries, 25th to 75th percentile, n=16",
+      "confidence": "High"
+    },
+    "lead_skills": [
+      "Java",
+      "backend",
+      "Kubernetes",
+      "iOS",
+      "Multi-agent systems",
+      "Spring Boot"
+    ],
+    "notes": [
+      "Lead job ads with top requested skills such as Java, backend, and Kubernetes, keeping in mind that counts are lower bounds.",
+      "Publish a salary range in the job description, as only 21 of 49 relevant postings currently state a salary.",
+      "Adjust expectations for experience requirements, noting that 91% of postings that state a level are senior or lead."
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Hard to fill",
+    "reason": "The outlook is Hard to fill based on high posting volume, employer competition where top employers hold 31% of postings, and heavy seniority demands.",
+    "confidence": "High"
+  },
+  "demand": {
+    "window_days": 30,
+    "api_reported_total": 3309,
+    "api_total_window_days": 30,
+    "relevant_postings": 49,
+    "unique_employers": 36,
+    "unique_records": 49,
+    "duplicates_removed": 15,
+    "postings_last_7_days": 21,
+    "postings_last_30_days": 49,
+    "unknown_dates": 0,
+    "median_age_days": 11.4,
+    "top_employers": [
+      {
+        "company": "Apple Inc",
+        "postings": 7,
+        "share": 0.143
+      },
+      {
+        "company": "eBay",
+        "postings": 2,
+        "share": 0.041
+      },
+      {
+        "company": "Neuralink",
+        "postings": 2,
+        "share": 0.041
+      },
+      {
+        "company": "Artech LLC",
+        "postings": 2,
+        "share": 0.041
+      },
+      {
+        "company": "Charles Schwab",
+        "postings": 2,
+        "share": 0.041
+      },
+      {
+        "company": "Shree Narayani Networking Solutions Pvt Ltd",
+        "postings": 2,
+        "share": 0.041
+      },
+      {
+        "company": "Hired Recruiters",
+        "postings": 2,
+        "share": 0.041
+      },
+      {
+        "company": "Rockstar",
+        "postings": 2,
+        "share": 0.041
+      },
+      {
+        "company": "Setpoint",
+        "postings": 1,
+        "share": 0.02
+      },
+      {
+        "company": "VYNYL",
+        "postings": 1,
+        "share": 0.02
+      }
+    ],
+    "top_employer_share": 0.306,
+    "title_distribution": {
+      "software engineer": 6,
+      "senior full stack engineer": 2,
+      "full stack software engineer": 2,
+      "full stack engineer": 2,
+      "senior full stack java engineer": 2,
+      "senior software platform engineer g&a solutions engineering": 1,
+      "full stack/ios engineer": 1,
+      "senior full stack python engineer": 1,
+      "software engineer retail and marcom engineering": 1,
+      "full stack engineer multi agent systems for government austin tx": 1
+    },
+    "seniority_distribution": {
+      "any": 27,
+      "senior": 19,
+      "entry": 1,
+      "mid": 1,
+      "lead": 1
+    },
+    "confidence": {
+      "level": "High",
+      "supporting_postings": 49,
+      "rationale": "49 relevant postings (High >= 30, Medium >= 10)"
+    }
+  },
+  "compensation": {
+    "currency": "USD",
+    "period": "year",
+    "total_postings": 49,
+    "disclosed_any": 21,
+    "disclosed": {
+      "count": 16,
+      "median": 150500.0,
+      "p25": 130850.0,
+      "p75": 169288.0,
+      "min": 20400.0,
+      "max": 202600.0,
+      "posting_ids": [
+        "jbl_-8955437673082375071",
+        "jbl_4593935706514350472",
+        "jbl_-5563990081603410511",
+        "jbl_-8714778607519633931",
+        "jbl_-4661107827667776196",
+        "jbl_-590451519451201487",
+        "jbl_-3382288593253356518",
+        "jbl_-4309619309176512029",
+        "jbl_4808486268905084563",
+        "jbl_8438458895032760986",
+        "jbl_2539988318126065633",
+        "jbl_6706316135448207187",
+        "jbl_682035993552069937",
+        "jbl_3194923792038685138",
+        "jbl_3007028106151699649",
+        "jbl_-4856364712579076753"
+      ]
+    },
+    "predicted": {
+      "count": 0,
+      "median": null,
+      "p25": null,
+      "p75": null,
+      "min": null,
+      "max": null,
+      "posting_ids": []
+    },
+    "disclosure_rate": 0.429,
+    "excluded_count": 5,
+    "exclusion_notes": [
+      "Hourly rate excluded (no defensible annual conversion)"
+    ],
+    "confidence": {
+      "level": "High",
+      "supporting_postings": 16,
+      "rationale": "16 of 49 postings disclose a usable salary (High >= 15, Medium >= 5)"
+    }
+  },
+  "skills": {
+    "postings_analysed": 49,
+    "postings_with_skills": 21,
+    "top_skills": [
+      {
+        "skill": "Java",
+        "kind": "technical",
+        "postings": 5,
+        "share": 0.102,
+        "variants_seen": [
+          "Java"
+        ],
+        "example_posting_ids": [
+          "jbl_-4661107827667776196",
+          "jbl_-6929678556319951320",
+          "jbl_6536705332223724218",
+          "jbl_6631173831808564024",
+          "jbl_8438458895032760986"
+        ]
+      },
+      {
+        "skill": "backend",
+        "kind": "technical",
+        "postings": 2,
+        "share": 0.041,
+        "variants_seen": [
+          "backend"
+        ],
+        "example_posting_ids": [
+          "jbl_-3267760815548741889",
+          "jbl_3007028106151699649"
+        ]
+      },
+      {
+        "skill": "Kubernetes",
+        "kind": "tool",
+        "postings": 2,
+        "share": 0.041,
+        "variants_seen": [
+          "Kubernetes"
+        ],
+        "example_posting_ids": [
+          "jbl_-4897960553405034130",
+          "jbl_2539988318126065633"
+        ]
+      },
+      {
+        "skill": "iOS",
+        "kind": "technical",
+        "postings": 1,
+        "share": 0.02,
+        "variants_seen": [
+          "iOS"
+        ],
+        "example_posting_ids": [
+          "jbl_-3267760815548741889"
+        ]
+      },
+      {
+        "skill": "Multi-agent systems",
+        "kind": "technical",
+        "postings": 1,
+        "share": 0.02,
+        "variants_seen": [
+          "Multi-agent systems"
+        ],
+        "example_posting_ids": [
+          "jbl_-4309619309176512029"
+        ]
+      },
+      {
+        "skill": "Spring Boot",
+        "kind": "framework",
+        "postings": 1,
+        "share": 0.02,
+        "variants_seen": [
+          "Spring Boot"
+        ],
+        "example_posting_ids": [
+          "jbl_-4661107827667776196"
+        ]
+      },
+      {
+        "skill": "Python",
+        "kind": "technical",
+        "postings": 1,
+        "share": 0.02,
+        "variants_seen": [
+          "Python"
+        ],
+        "example_posting_ids": [
+          "jbl_-4897960553405034130"
+        ]
+      },
+      {
+        "skill": "React",
+        "kind": "framework",
+        "postings": 1,
+        "share": 0.02,
+        "variants_seen": [
+          "React"
+        ],
+        "example_posting_ids": [
+          "jbl_-4897960553405034130"
+        ]
+      },
+      {
+        "skill": "H2O Driverless AI",
+        "kind": "tool",
+        "postings": 1,
+        "share": 0.02,
+        "variants_seen": [
+          "H2O Driverless AI"
+        ],
+        "example_posting_ids": [
+          "jbl_-6981941283989126698"
+        ]
+      },
+      {
+        "skill": "H2O-3",
+        "kind": "tool",
+        "postings": 1,
+        "share": 0.02,
+        "variants_seen": [
+          "H2O-3"
+        ],
+        "example_posting_ids": [
+          "jbl_-6981941283989126698"
+        ]
+      },
+      {
+        "skill": "Sparkling Water",
+        "kind": "tool",
+        "postings": 1,
+        "share": 0.02,
+        "variants_seen": [
+          "Sparkling Water"
+        ],
+        "example_posting_ids": [
+          "jbl_-6981941283989126698"
+        ]
+      },
+      {
+        "skill": "SonarQube",
+        "kind": "tool",
+        "postings": 1,
+        "share": 0.02,
+        "variants_seen": [
+          "SonarQube"
+        ],
+        "example_posting_ids": [
+          "jbl_-8670982994087086283"
+        ]
+      },
+      {
+        "skill": "Linux",
+        "kind": "technical",
+        "postings": 1,
+        "share": 0.02,
+        "variants_seen": [
+          "Linux"
+        ],
+        "example_posting_ids": [
+          "jbl_2458904806754992219"
+        ]
+      },
+      {
+        "skill": "GCP",
+        "kind": "tool",
+        "postings": 1,
+        "share": 0.02,
+        "variants_seen": [
+          "Google Cloud"
+        ],
+        "example_posting_ids": [
+          "jbl_2539988318126065633"
+        ]
+      },
+      {
+        "skill": "AWS",
+        "kind": "tool",
+        "postings": 1,
+        "share": 0.02,
+        "variants_seen": [
+          "AWS"
+        ],
+        "example_posting_ids": [
+          "jbl_2539988318126065633"
+        ]
+      }
+    ],
+    "top_domain_knowledge": [
+      {
+        "skill": "AI",
+        "kind": "domain",
+        "postings": 2,
+        "share": 0.041,
+        "variants_seen": [
+          "AI"
+        ],
+        "example_posting_ids": [
+          "jbl_6873315002414860821",
+          "jbl_882149244551329003"
+        ]
+      },
+      {
+        "skill": "Computer Science",
+        "kind": "qualification",
+        "postings": 1,
+        "share": 0.02,
+        "variants_seen": [
+          "Computer Science"
+        ],
+        "example_posting_ids": [
+          "jbl_-5913933184083323984"
+        ]
+      },
+      {
+        "skill": "Infrastructure Software Development",
+        "kind": "domain",
+        "postings": 1,
+        "share": 0.02,
+        "variants_seen": [
+          "Infrastructure Software Development"
+        ],
+        "example_posting_ids": [
+          "jbl_7778489057389455447"
+        ]
+      }
+    ],
+    "failed_posting_ids": [],
+    "confidence": {
+      "level": "Medium",
+      "supporting_postings": 21,
+      "rationale": "21 postings with extracted skills; capped at Medium because descriptions are 500-character snippets, so skill mentions are undercounted"
+    }
+  },
+  "outlook_decision": {
+    "label": "Hard to fill",
+    "score": 4.0,
+    "signals": [
+      {
+        "name": "Posting volume",
+        "value": "~3309 postings / 30 days (API total for the core search)",
+        "points": 2,
+        "note": ">= 150 a month: very high demand"
+      },
+      {
+        "name": "Employer competition",
+        "value": "36 employers; top 5 hold 31% of postings",
+        "points": 1,
+        "note": "Many employers chasing the same profile"
+      },
+      {
+        "name": "Experience sought",
+        "value": "91% senior/lead, 5% entry-level (of 22 with a stated level)",
+        "points": 1,
+        "note": "Mostly experienced hires: a smaller pool to compete for"
+      },
+      {
+        "name": "Posting recency",
+        "value": "43% posted in the last 7 days (median age 11.4 days)",
+        "points": 0,
+        "note": "Informational: results are sorted newest first, so this is not scored"
+      },
+      {
+        "name": "Pay signal",
+        "value": "median USD 150,500/yr from 16 disclosed salaries",
+        "points": 0,
+        "note": "Informational: no benchmark to compare against"
+      }
+    ],
+    "confidence": {
+      "level": "High",
+      "supporting_postings": 49,
+      "rationale": "49 relevant postings; 3 of 3 demand signals could be scored; measures employer demand, not candidate supply"
+    }
+  },
+  "run_notes": {
+    "clarifications": [
+      {
+        "round": 1,
+        "questions": [
+          {
+            "id": "role_discipline",
+            "field": "role",
+            "question": "What specific engineering discipline are you hiring for?",
+            "options": [
+              "Software Engineer",
+              "Civil Engineer",
+              "Mechanical Engineer",
+              "Electrical Engineer",
+              "Data Engineer"
+            ]
+          },
+          {
+            "id": "city",
+            "field": "location",
+            "question": "Which city in Texas would you like to search in, or do you want the whole state?",
+            "options": [
+              "Austin",
+              "Dallas",
+              "Houston",
+              "San Antonio",
+              "Whole State of Texas"
+            ]
+          }
+        ],
+        "answers": {
+          "role_discipline": "Software Engineer",
+          "city": "Austin"
+        }
+      }
+    ],
+    "plan_review": "Approved as proposed",
+    "search_history": [
+      {
+        "round": 0,
+        "started_at": "2026-12-14T18:37:55.117329Z",
+        "max_days_old": 30,
+        "broadening": [],
+        "tool_calls": [
+          {
+            "query": "Software Engineer",
+            "page": 1,
+            "max_days_old": 30,
+            "source": "fallback",
+            "provider": "jooble",
+            "cached": true,
+            "returned": 30,
+            "total_available": 3309,
+            "error": null
+          },
+          {
+            "query": "Software Developer",
+            "page": 1,
+            "max_days_old": 30,
+            "source": "fallback",
+            "provider": "jooble",
+            "cached": false,
+            "returned": 30,
+            "total_available": 3309,
+            "error": null
+          },
+          {
+            "query": "Full Stack Engineer",
+            "page": 1,
+            "max_days_old": 30,
+            "source": "fallback",
+            "provider": "jooble",
+            "cached": false,
+            "returned": 30,
+            "total_available": 1964,
+            "error": null
+          }
+        ],
+        "llm_rationale": null,
+        "raw_records": 90,
+        "duplicates": 15,
+        "excluded": {
+          "older than 30 days": 6
+        },
+        "new_unique_postings": 69,
+        "relevant_after_round": 49
+      }
+    ],
+    "postings_retrieved": 69,
+    "postings_analysed": 49,
+    "retries_used": 0,
+    "sample_sufficient": true,
+    "assumptions": [
+      "Country is United States based on Austin, Texas",
+      "User selected Austin, overriding the broader Texas region for the city search",
+      "Any seniority level is acceptable as requested",
+      "Location is strictly Austin, Texas"
+    ],
+    "limitations": [
+      "Job postings measure employer demand. They say nothing direct about how many candidates are available.",
+      "Results are sorted newest first, so the sample is the most recent part of the market.",
+      "5 stated salaries were excluded (hourly, other currency or implausible); see compensation notes."
+    ],
+    "errors": [
+      "Round 0: the model could not choose searches (GoogleRateLimitError); used the plan's titles"
+    ]
+  },
+  "evidence": [
+    {
+      "posting_id": "jbl_-1720556468330157867",
+      "title": "Senior Software Platform Engineer, G&A Solutions Engineering",
+      "company": "Apple Inc",
+      "url": "https://jooble.org/jdp/-1720556468330157867"
+    },
+    {
+      "posting_id": "jbl_-2715200700239745112",
+      "title": "Senior Full Stack Engineer",
+      "company": "Setpoint",
+      "url": "https://jooble.org/jdp/-2715200700239745112"
+    },
+    {
+      "posting_id": "jbl_-3267760815548741889",
+      "title": "Full-Stack/iOS Engineer (iOS + Backend)",
+      "company": "Apple Inc",
+      "url": "https://jooble.org/jdp/-3267760815548741889"
+    },
+    {
+      "posting_id": "jbl_-3382288593253356518",
+      "title": "Senior Full Stack Python Engineer",
+      "company": "VYNYL",
+      "url": "https://jooble.org/jdp/-3382288593253356518"
+    },
+    {
+      "posting_id": "jbl_-3937754458345162550",
+      "title": "Software Engineer (Fullstack), Retail and Marcom Engineering",
+      "company": "Apple Inc",
+      "url": "https://jooble.org/jdp/-3937754458345162550"
+    },
+    {
+      "posting_id": "jbl_-4309619309176512029",
+      "title": "Full-Stack Engineer - Multi-Agent Systems for Government | Austin, TX",
+      "company": "RnB Consultancy",
+      "url": "https://jooble.org/jdp/-4309619309176512029"
+    },
+    {
+      "posting_id": "jbl_-4661107827667776196",
+      "title": "Platform Engineer, Java Frameworks",
+      "company": "eBay",
+      "url": "https://jooble.org/jdp/-4661107827667776196"
+    },
+    {
+      "posting_id": "jbl_-4856364712579076753",
+      "title": "Software Engineer, Implant",
+      "company": "Neuralink",
+      "url": "https://jooble.org/jdp/-4856364712579076753"
+    },
+    {
+      "posting_id": "jbl_-4897960553405034130",
+      "title": "Senior Python Full Stack Engineer (Python, React, Kubernetes)",
+      "company": "Artech LLC",
+      "url": "https://jooble.org/jdp/-4897960553405034130"
+    },
+    {
+      "posting_id": "jbl_-5210502520413047316",
+      "title": "Senior Software Engineer - Data Platform",
+      "company": "AMT Trend Micro Incorporated (USA)",
+      "url": "https://jooble.org/jdp/-5210502520413047316"
+    },
+    {
+      "posting_id": "jbl_-6297973265917973268",
+      "title": "Performance Modeling Software Engineer, Platform Architecture",
+      "company": "Apple Inc",
+      "url": "https://jooble.org/jdp/-6297973265917973268"
+    },
+    {
+      "posting_id": "jbl_-694568918701364746",
+      "title": "Senior Software Engineer, AI & Data Platforms",
+      "company": "Apple Inc",
+      "url": "https://jooble.org/jdp/-694568918701364746"
+    },
+    {
+      "posting_id": "jbl_4596448264734667071",
+      "title": "Senior Full Stack Web Engineer, Retail & Marcom Engineering",
+      "company": "Apple Inc",
+      "url": "https://jooble.org/jdp/4596448264734667071"
+    },
+    {
+      "posting_id": "jbl_7778489057389455447",
+      "title": "Full Stack Software Engineer, Infrastructure Services",
+      "company": "Apple Inc",
+      "url": "https://jooble.org/jdp/7778489057389455447"
+    },
+    {
+      "posting_id": "jbl_-590451519451201487",
+      "title": "Full Stack Platform Engineer",
+      "company": "eBay",
+      "url": "https://jooble.org/jdp/-590451519451201487"
+    },
+    {
+      "posting_id": "jbl_-8955437673082375071",
+      "title": "Sr. Full-Stack Engineer",
+      "company": "Rockstar",
+      "url": "https://jooble.org/jdp/-8955437673082375071"
+    },
+    {
+      "posting_id": "jbl_4593935706514350472",
+      "title": "Sr. Full-Stack Engineer, Ledger & Financial Systems",
+      "company": "Rockstar",
+      "url": "https://jooble.org/jdp/4593935706514350472"
+    },
+    {
+      "posting_id": "jbl_-5563990081603410511",
+      "title": "Junior Software Engineer",
+      "company": "Striveworks",
+      "url": "https://jooble.org/jdp/-5563990081603410511"
+    },
+    {
+      "posting_id": "jbl_-8714778607519633931",
+      "title": "Fullstack Software Engineer",
+      "company": "Hired Recruiters",
+      "url": "https://jooble.org/jdp/-8714778607519633931"
+    },
+    {
+      "posting_id": "jbl_4808486268905084563",
+      "title": "Senior Platform Software Engineer",
+      "company": "Oracle",
+      "url": "https://jooble.org/jdp/4808486268905084563"
+    },
+    {
+      "posting_id": "jbl_8438458895032760986",
+      "title": "Java Engineer",
+      "company": "Charles Schwab",
+      "url": "https://jooble.org/jdp/8438458895032760986"
+    },
+    {
+      "posting_id": "jbl_-6929678556319951320",
+      "title": "Java Software Engineer",
+      "company": "Charles Schwab",
+      "url": "https://jooble.org/jdp/-6929678556319951320"
+    },
+    {
+      "posting_id": "jbl_6536705332223724218",
+      "title": "Senior Full Stack Java Engineer",
+      "company": "Tektend LLC",
+      "url": "https://jooble.org/jdp/6536705332223724218"
+    },
+    {
+      "posting_id": "jbl_6631173831808564024",
+      "title": "Senior Full-Stack Java Engineer (CX domain)",
+      "company": "Miratech",
+      "url": "https://jooble.org/jdp/6631173831808564024"
+    },
+    {
+      "posting_id": "jbl_3007028106151699649",
+      "title": "Distributed Systems Engineer, Analytical Database Platform",
+      "company": "Cloudflare Events",
+      "url": "https://jooble.org/jdp/3007028106151699649"
+    },
+    {
+      "posting_id": "jbl_2539988318126065633",
+      "title": "Senior Software Engineer, AI Platform",
+      "company": "Procore",
+      "url": "https://jooble.org/jdp/2539988318126065633"
+    }
+  ],
+  "narrative_source": "llm",
+  "data_source": "Jobs data by Jooble (https://jooble.org)"
+}

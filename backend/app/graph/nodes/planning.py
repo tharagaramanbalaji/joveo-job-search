@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 import logging
 from typing import Any
 
@@ -58,6 +60,12 @@ def build_plan(
     )
 
 
+def short_error(exc: Exception) -> str:
+    """'model: ErrorType' pairs from an LLMError, without provider message bodies."""
+    pairs = re.findall(r"([\w.-]+): (\w+Error)", str(exc))
+    return "; ".join(f"{m}: {e}" for m, e in pairs) or type(exc).__name__
+
+
 def parse_review(raw: Any) -> PlanReview:
     """Accept a PlanReview-shaped dict, or a bare bool for quick approve/reject."""
     if isinstance(raw, bool):
@@ -100,7 +108,7 @@ class PlanningNodes:
         except LLMError as exc:
             log.warning("plan: LLM unavailable, using the role title only: %s", exc)
             draft = PlanDraft(title_variants=[interp.role or ""], strategy="")
-            update["errors"] = [f"Title expansion unavailable; searching the requested title only ({exc})"]
+            update["errors"] = [f"Title expansion unavailable; searching the requested title only ({short_error(exc)})"]
 
         update["plan"] = build_plan(interp, draft, self.settings, state["request"].currency)
         return update

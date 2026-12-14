@@ -1,0 +1,795 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-14T18:34:12.721390Z",
+  "thread_id": "c9473430-e6eb-4b1b-9581-ab48e60e8d56",
+  "request": {
+    "raw_text": null,
+    "role": "Data Analyst",
+    "location": "Bangalore",
+    "seniority": null,
+    "work_arrangement": null,
+    "number_of_hires": null,
+    "currency": null,
+    "additional_context": null
+  },
+  "plan": {
+    "role": "Data Analyst",
+    "title_variants": [
+      "Data Analyst",
+      "Business Data Analyst",
+      "Data Analytics Specialist",
+      "MIS Analyst",
+      "BI Analyst"
+    ],
+    "city": "Bangalore",
+    "location_scope": "city",
+    "region": null,
+    "country_code": "in",
+    "max_days_old": 30,
+    "target_postings": 50,
+    "min_relevant_postings": 30,
+    "max_retries": 2,
+    "exclude_terms": [
+      "Senior",
+      "Lead",
+      "Principal",
+      "Junior",
+      "Intern",
+      "Manager"
+    ],
+    "currency": "INR",
+    "assumptions": [
+      "Inferred country India (code: 'in') from city Bangalore",
+      "Bangalore market uses standard global titles for data analytics",
+      "Any seniority implies combining multiple experience levels"
+    ],
+    "strategy": "Search for postings with core Data Analyst titles while filtering out senior, junior, and managerial variants to capture the general market accurately. If fewer than 30 relevant postings are found, broaden up to 2 times (more title variants, older postings, wider radius) without leaving Bangalore."
+  },
+  "summary": "We found 25 relevant Data Analyst postings in Bangalore from 25 employers. Of these, the median disclosed salary is ₹11 lakh a year across 2 postings. The hiring outlook is Competitive (Low confidence).",
+  "insights": [
+    {
+      "fact_id": "demand_volume",
+      "dimension": "demand",
+      "finding": "The jobs API reported 60 postings titled 'Data Analyst' in Bangalore over the last 30 days. Of 51 postings retrieved, 25 were judged relevant to the role, which is below the planned minimum of 30 relevant postings.",
+      "confidence": "Low",
+      "supporting_postings": 25,
+      "evidence": [
+        "adz_5967974292",
+        "adz_5975254354",
+        "adz_5979238099",
+        "adz_5982300432",
+        "adz_5983333533",
+        "adz_5983734064",
+        "adz_5984919007",
+        "adz_5986177203",
+        "adz_5986479610",
+        "adz_5987233012"
+      ],
+      "caveat": "Below the planned minimum of 30 relevant postings."
+    },
+    {
+      "fact_id": "demand_employers",
+      "dimension": "demand",
+      "finding": "25 different employers are hiring, and the top 5 account for 20% of relevant postings. Most active employers include WLEN WorldJobs LLP (1), Lukka (1), and Zimmer Biomet (1).",
+      "confidence": "Low",
+      "supporting_postings": 25,
+      "evidence": [
+        "adz_5967974292",
+        "adz_5975254354",
+        "adz_5979238099"
+      ],
+      "caveat": null
+    },
+    {
+      "fact_id": "demand_recency",
+      "dimension": "demand",
+      "finding": "11 of 25 dated postings appeared in the last 7 days with a median age of 9.9 days. Results arrive newest first, so the sample leans recent.",
+      "confidence": "Low",
+      "supporting_postings": 25,
+      "evidence": [],
+      "caveat": "Results arrive newest first, so the sample leans recent."
+    },
+    {
+      "fact_id": "demand_seniority",
+      "dimension": "demand",
+      "finding": "10 postings state a level: senior 5, mid 3, lead 2.",
+      "confidence": "Low",
+      "supporting_postings": 10,
+      "evidence": [],
+      "caveat": null
+    },
+    {
+      "fact_id": "pay_disclosed",
+      "dimension": "compensation",
+      "finding": "Only 2 of 25 relevant postings (8%) state a salary. The 2 usable salaries range from ₹6 lakh to ₹16 lakh a year with a median of ₹11 lakh, which is too few for a percentile range.",
+      "confidence": "Low",
+      "supporting_postings": 2,
+      "evidence": [
+        "adz_5967974292",
+        "adz_5987233012"
+      ],
+      "caveat": null
+    },
+    {
+      "fact_id": "skills_top",
+      "dimension": "skills",
+      "finding": "Most requested tools and skills by number of postings mentioning them are SQL (2, 8%), Azure (1, 4%), Power BI (1, 4%), DAX (1, 4%), Power Query (1, 4%), and Salesforce (1, 4%). 13 of 25 postings named at least one, though descriptions are short snippets so these counts are lower bounds.",
+      "confidence": "Low",
+      "supporting_postings": 13,
+      "evidence": [
+        "adz_5983734064",
+        "adz_6000805227",
+        "adz_5967974292",
+        "adz_5983734064"
+      ],
+      "caveat": "Descriptions are short snippets, so these counts are lower bounds."
+    },
+    {
+      "fact_id": "skills_domain",
+      "dimension": "skills",
+      "finding": "Domain knowledge asked for includes Business Intelligence (3), Data Science (2), Data Visualization (1), and Expected Credit Loss (ECL) (1).",
+      "confidence": "Low",
+      "supporting_postings": 7,
+      "evidence": [],
+      "caveat": null
+    },
+    {
+      "fact_id": "outlook",
+      "dimension": "outlook",
+      "finding": "Outlook is Competitive (score 3 on a scale where 4 means Hard to fill). Drivers: posting volume: ~60 postings / 30 days (API total, title match) (+1); employer competition: 25 employers; top 5 hold 20% of postings (+1); experience sought: 70% senior/lead, 0% entry-level (of 10 with a stated level) (+1).",
+      "confidence": "Low",
+      "supporting_postings": 25,
+      "evidence": [],
+      "caveat": "Measures employer demand from postings, not how many candidates exist."
+    }
+  ],
+  "recommendations": {
+    "job_title": "Data Analyst",
+    "salary_band": {
+      "currency": "INR",
+      "period": "year",
+      "low": 600000.0,
+      "high": 1600000.0,
+      "basis": "Range of only 2 employer-disclosed salaries; indicative, not a benchmark",
+      "confidence": "Low"
+    },
+    "lead_skills": [
+      "SQL",
+      "Azure",
+      "Power BI",
+      "DAX",
+      "Power Query",
+      "Salesforce"
+    ],
+    "notes": [
+      "Lead job advertisements with the most requested tool, SQL, which appeared in 2 of the 8% of postings naming skills.",
+      "Be aware that salary data is very limited, as only 2 of 25 relevant postings disclose pay.",
+      "Target experienced professionals, since 70% of the 10 postings with a stated level are senior or lead.",
+      "Treat the salary band as indicative: it rests on 2 disclosed salaries."
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "The outlook label is Competitive based on posting volume, employer concentration, and a high proportion of senior and lead roles.",
+    "confidence": "Low"
+  },
+  "demand": {
+    "window_days": 90,
+    "api_reported_total": 60,
+    "api_total_window_days": 30,
+    "relevant_postings": 25,
+    "unique_employers": 25,
+    "unique_records": 25,
+    "duplicates_removed": 2,
+    "postings_last_7_days": 11,
+    "postings_last_30_days": 25,
+    "unknown_dates": 0,
+    "median_age_days": 9.9,
+    "top_employers": [
+      {
+        "company": "WLEN WorldJobs LLP",
+        "postings": 1,
+        "share": 0.04
+      },
+      {
+        "company": "Lukka",
+        "postings": 1,
+        "share": 0.04
+      },
+      {
+        "company": "Zimmer Biomet",
+        "postings": 1,
+        "share": 0.04
+      },
+      {
+        "company": "IBM",
+        "postings": 1,
+        "share": 0.04
+      },
+      {
+        "company": "Wipro",
+        "postings": 1,
+        "share": 0.04
+      },
+      {
+        "company": "Smiths Detection",
+        "postings": 1,
+        "share": 0.04
+      },
+      {
+        "company": "State Street",
+        "postings": 1,
+        "share": 0.04
+      },
+      {
+        "company": "Euromonitor",
+        "postings": 1,
+        "share": 0.04
+      },
+      {
+        "company": "JPMorganChase",
+        "postings": 1,
+        "share": 0.04
+      },
+      {
+        "company": "Time Hack Consulting",
+        "postings": 1,
+        "share": 0.04
+      }
+    ],
+    "top_employer_share": 0.2,
+    "title_distribution": {
+      "data analyst": 11,
+      "sr data analyst": 2,
+      "business analyst data analyst jobid jc0015828": 1,
+      "blockchain reference data analyst": 1,
+      "data analyst l3": 1,
+      "product development data analyst and client reporting specialist assistant vice president": 1,
+      "data visualization analyst": 1,
+      "bi/data analyst power platform": 1,
+      "data analyst finance": 1,
+      "analyst data & insights": 1
+    },
+    "seniority_distribution": {
+      "any": 15,
+      "senior": 5,
+      "mid": 3,
+      "lead": 2
+    },
+    "confidence": {
+      "level": "Low",
+      "supporting_postings": 25,
+      "rationale": "25 relevant postings (High >= 30, Medium >= 10); lowered because the sample is below the minimum"
+    }
+  },
+  "compensation": {
+    "currency": "INR",
+    "period": "year",
+    "total_postings": 25,
+    "disclosed_any": 2,
+    "disclosed": {
+      "count": 2,
+      "median": 1100000.0,
+      "p25": 850000.0,
+      "p75": 1350000.0,
+      "min": 600000.0,
+      "max": 1600000.0,
+      "posting_ids": [
+        "adz_5967974292",
+        "adz_5987233012"
+      ]
+    },
+    "predicted": {
+      "count": 0,
+      "median": null,
+      "p25": null,
+      "p75": null,
+      "min": null,
+      "max": null,
+      "posting_ids": []
+    },
+    "disclosure_rate": 0.08,
+    "excluded_count": 0,
+    "exclusion_notes": [],
+    "confidence": {
+      "level": "Low",
+      "supporting_postings": 2,
+      "rationale": "2 of 25 postings disclose a usable salary (High >= 15, Medium >= 5)"
+    }
+  },
+  "skills": {
+    "postings_analysed": 25,
+    "postings_with_skills": 13,
+    "top_skills": [
+      {
+        "skill": "SQL",
+        "kind": "technical",
+        "postings": 2,
+        "share": 0.08,
+        "variants_seen": [
+          "SQL"
+        ],
+        "example_posting_ids": [
+          "adz_5983734064",
+          "adz_6000805227"
+        ]
+      },
+      {
+        "skill": "Azure",
+        "kind": "tool",
+        "postings": 1,
+        "share": 0.04,
+        "variants_seen": [
+          "Azure"
+        ],
+        "example_posting_ids": [
+          "adz_5967974292"
+        ]
+      },
+      {
+        "skill": "Power BI",
+        "kind": "tool",
+        "postings": 1,
+        "share": 0.04,
+        "variants_seen": [
+          "Power BI"
+        ],
+        "example_posting_ids": [
+          "adz_5983734064"
+        ]
+      },
+      {
+        "skill": "DAX",
+        "kind": "technical",
+        "postings": 1,
+        "share": 0.04,
+        "variants_seen": [
+          "DAX"
+        ],
+        "example_posting_ids": [
+          "adz_5983734064"
+        ]
+      },
+      {
+        "skill": "Power Query",
+        "kind": "tool",
+        "postings": 1,
+        "share": 0.04,
+        "variants_seen": [
+          "Power Query"
+        ],
+        "example_posting_ids": [
+          "adz_5983734064"
+        ]
+      },
+      {
+        "skill": "Salesforce",
+        "kind": "tool",
+        "postings": 1,
+        "share": 0.04,
+        "variants_seen": [
+          "Salesforce"
+        ],
+        "example_posting_ids": [
+          "adz_5996255177"
+        ]
+      },
+      {
+        "skill": "Oracle Database",
+        "kind": "technical",
+        "postings": 1,
+        "share": 0.04,
+        "variants_seen": [
+          "PL/SQL"
+        ],
+        "example_posting_ids": [
+          "adz_6000805227"
+        ]
+      },
+      {
+        "skill": "Python",
+        "kind": "technical",
+        "postings": 1,
+        "share": 0.04,
+        "variants_seen": [
+          "Python"
+        ],
+        "example_posting_ids": [
+          "adz_6000805227"
+        ]
+      },
+      {
+        "skill": "SAS",
+        "kind": "tool",
+        "postings": 1,
+        "share": 0.04,
+        "variants_seen": [
+          "SAS"
+        ],
+        "example_posting_ids": [
+          "adz_6000805227"
+        ]
+      },
+      {
+        "skill": "PySpark",
+        "kind": "framework",
+        "postings": 1,
+        "share": 0.04,
+        "variants_seen": [
+          "PySpark"
+        ],
+        "example_posting_ids": [
+          "adz_6000805227"
+        ]
+      },
+      {
+        "skill": "Planview",
+        "kind": "tool",
+        "postings": 1,
+        "share": 0.04,
+        "variants_seen": [
+          "Planview"
+        ],
+        "example_posting_ids": [
+          "adz_6002207421"
+        ]
+      }
+    ],
+    "top_domain_knowledge": [
+      {
+        "skill": "Business Intelligence",
+        "kind": "domain",
+        "postings": 3,
+        "share": 0.12,
+        "variants_seen": [
+          "BI",
+          "Business Intelligence"
+        ],
+        "example_posting_ids": [
+          "adz_5982300432",
+          "adz_5984919007",
+          "adz_5988869388"
+        ]
+      },
+      {
+        "skill": "Data Science",
+        "kind": "domain",
+        "postings": 2,
+        "share": 0.08,
+        "variants_seen": [
+          "Data Science",
+          "Data science"
+        ],
+        "example_posting_ids": [
+          "adz_5975254354",
+          "adz_5996252513"
+        ]
+      },
+      {
+        "skill": "Data Visualization",
+        "kind": "domain",
+        "postings": 1,
+        "share": 0.04,
+        "variants_seen": [
+          "Data Visualization"
+        ],
+        "example_posting_ids": [
+          "adz_5986479610"
+        ]
+      },
+      {
+        "skill": "Expected Credit Loss (ECL)",
+        "kind": "domain",
+        "postings": 1,
+        "share": 0.04,
+        "variants_seen": [
+          "Expected Credit Loss (ECL)"
+        ],
+        "example_posting_ids": [
+          "adz_5987233012"
+        ]
+      },
+      {
+        "skill": "Artificial Intelligence",
+        "kind": "domain",
+        "postings": 1,
+        "share": 0.04,
+        "variants_seen": [
+          "Artificial Intelligence"
+        ],
+        "example_posting_ids": [
+          "adz_5988869388"
+        ]
+      },
+      {
+        "skill": "Finance",
+        "kind": "domain",
+        "postings": 1,
+        "share": 0.04,
+        "variants_seen": [
+          "Finance"
+        ],
+        "example_posting_ids": [
+          "adz_5991319463"
+        ]
+      },
+      {
+        "skill": "Risk Analytics",
+        "kind": "domain",
+        "postings": 1,
+        "share": 0.04,
+        "variants_seen": [
+          "Risk Analytics"
+        ],
+        "example_posting_ids": [
+          "adz_6000805227"
+        ]
+      },
+      {
+        "skill": "Credit Risk",
+        "kind": "domain",
+        "postings": 1,
+        "share": 0.04,
+        "variants_seen": [
+          "Credit Risk"
+        ],
+        "example_posting_ids": [
+          "adz_6000805227"
+        ]
+      }
+    ],
+    "failed_posting_ids": [],
+    "confidence": {
+      "level": "Low",
+      "supporting_postings": 13,
+      "rationale": "13 postings with extracted skills; capped at Medium because descriptions are 500-character snippets, so skill mentions are undercounted; no skill appears in 10% or more of postings"
+    }
+  },
+  "outlook_decision": {
+    "label": "Competitive",
+    "score": 3.0,
+    "signals": [
+      {
+        "name": "Posting volume",
+        "value": "~60 postings / 30 days (API total, title match)",
+        "points": 1,
+        "note": "50-149 a month: high demand"
+      },
+      {
+        "name": "Employer competition",
+        "value": "25 employers; top 5 hold 20% of postings",
+        "points": 1,
+        "note": "Many employers chasing the same profile"
+      },
+      {
+        "name": "Experience sought",
+        "value": "70% senior/lead, 0% entry-level (of 10 with a stated level)",
+        "points": 1,
+        "note": "Mostly experienced hires: a smaller pool to compete for"
+      },
+      {
+        "name": "Posting recency",
+        "value": "44% posted in the last 7 days (median age 9.9 days)",
+        "points": 0,
+        "note": "Informational: results are sorted newest first, so this is not scored"
+      },
+      {
+        "name": "Pay signal",
+        "value": "median INR 1,100,000/yr from 2 disclosed salaries",
+        "points": 0,
+        "note": "Informational: no benchmark to compare against"
+      }
+    ],
+    "confidence": {
+      "level": "Low",
+      "supporting_postings": 25,
+      "rationale": "25 relevant postings; 3 of 3 demand signals could be scored; lowered: sample below the minimum; measures employer demand, not candidate supply"
+    }
+  },
+  "run_notes": {
+    "clarifications": [],
+    "plan_review": "Approved as proposed",
+    "search_history": [
+      {
+        "round": 0,
+        "started_at": "2026-12-14T18:33:11.153305Z",
+        "max_days_old": 30,
+        "broadening": [],
+        "tool_calls": [
+          {
+            "query": "Data Analyst",
+            "page": 1,
+            "max_days_old": 30,
+            "source": "fallback",
+            "provider": "adzuna",
+            "cached": false,
+            "returned": 50,
+            "total_available": 60,
+            "error": null
+          },
+          {
+            "query": "Business Data Analyst",
+            "page": 1,
+            "max_days_old": 30,
+            "source": "fallback",
+            "provider": "adzuna",
+            "cached": false,
+            "returned": 2,
+            "total_available": 2,
+            "error": null
+          },
+          {
+            "query": "Data Analytics Specialist",
+            "page": 1,
+            "max_days_old": 30,
+            "source": "fallback",
+            "provider": "adzuna",
+            "cached": false,
+            "returned": 1,
+            "total_available": 1,
+            "error": null
+          }
+        ],
+        "llm_rationale": null,
+        "raw_records": 53,
+        "duplicates": 2,
+        "excluded": {},
+        "new_unique_postings": 51,
+        "relevant_after_round": 25
+      },
+      {
+        "round": 1,
+        "started_at": "2026-12-14T18:33:28.349359Z",
+        "max_days_old": 60,
+        "broadening": [
+          "Date range extended from 30 to 60 days",
+          "Additional related job titles allowed",
+          "Location unchanged: Bangalore"
+        ],
+        "tool_calls": [
+          {
+            "query": "Data Analyst",
+            "page": 1,
+            "max_days_old": 60,
+            "source": "fallback",
+            "provider": null,
+            "cached": false,
+            "returned": 0,
+            "total_available": null,
+            "error": "auth: Adzuna call budget used up (25 calls); not calling the API; Jooble rejected the credentials or the quota is used up (HTTP 403)"
+          }
+        ],
+        "llm_rationale": null,
+        "raw_records": 0,
+        "duplicates": 0,
+        "excluded": {},
+        "new_unique_postings": 0,
+        "relevant_after_round": 25
+      },
+      {
+        "round": 2,
+        "started_at": "2026-12-14T18:33:33.959393Z",
+        "max_days_old": 90,
+        "broadening": [
+          "Date range extended from 60 to 90 days",
+          "Additional related job titles allowed",
+          "Location unchanged: Bangalore"
+        ],
+        "tool_calls": [
+          {
+            "query": "Data Analyst",
+            "page": 1,
+            "max_days_old": 90,
+            "source": "fallback",
+            "provider": null,
+            "cached": false,
+            "returned": 0,
+            "total_available": null,
+            "error": "auth: Adzuna call budget used up (25 calls); not calling the API; Jooble rejected the credentials or the quota is used up (HTTP 403)"
+          }
+        ],
+        "llm_rationale": null,
+        "raw_records": 0,
+        "duplicates": 0,
+        "excluded": {},
+        "new_unique_postings": 0,
+        "relevant_after_round": 25
+      }
+    ],
+    "postings_retrieved": 51,
+    "postings_analysed": 25,
+    "retries_used": 2,
+    "sample_sufficient": false,
+    "assumptions": [
+      "Inferred country India (code: 'in') from city Bangalore",
+      "Bangalore market uses standard global titles for data analytics",
+      "Any seniority implies combining multiple experience levels"
+    ],
+    "limitations": [
+      "Job postings measure employer demand. They say nothing direct about how many candidates are available.",
+      "Adzuna returns 500-character description snippets, so skill counts are lower bounds.",
+      "Results are sorted newest first, so the sample is the most recent part of the market.",
+      "Only 2 of 25 postings state pay; the salary figures rest on few data points.",
+      "Only 25 relevant postings, below the minimum of 30; every confidence level was lowered one step.",
+      "The search was broadened 2 time(s) (maximum 2) before analysis."
+    ],
+    "errors": [
+      "Round 0: the model could not choose searches (GoogleRateLimitError); used the plan's titles",
+      "Round 1: the model could not choose searches (GoogleRateLimitError); used the plan's titles",
+      "Jobs API: Adzuna call budget used up (25 calls); not calling the API; Jooble rejected the credentials or the quota is used up (HTTP 403)",
+      "Round 2: the model could not choose searches (GoogleRateLimitError); used the plan's titles",
+      "Jobs API: Adzuna call budget used up (25 calls); not calling the API; Jooble rejected the credentials or the quota is used up (HTTP 403)",
+      "Brief: 2 LLM text item(s) rejected and replaced by template wording (summary: claims something about candidate supply; insight outlook: names a different outlook label (Hard to fill))"
+    ]
+  },
+  "evidence": [
+    {
+      "posting_id": "adz_5967974292",
+      "title": "Business Analyst Data Analyst JobID JC0015828",
+      "company": "WLEN WorldJobs LLP",
+      "url": "https://www.adzuna.in/details/5967974292"
+    },
+    {
+      "posting_id": "adz_5975254354",
+      "title": "Blockchain Reference Data Analyst",
+      "company": "Lukka",
+      "url": "https://www.adzuna.in/details/5975254354"
+    },
+    {
+      "posting_id": "adz_5979238099",
+      "title": "Data Analyst",
+      "company": "Zimmer Biomet",
+      "url": "https://www.adzuna.in/details/5979238099"
+    },
+    {
+      "posting_id": "adz_5982300432",
+      "title": "Data Analyst",
+      "company": "IBM",
+      "url": "https://www.adzuna.in/details/5982300432"
+    },
+    {
+      "posting_id": "adz_5983333533",
+      "title": "DATA ANALYST L3",
+      "company": "Wipro",
+      "url": "https://www.adzuna.in/details/5983333533"
+    },
+    {
+      "posting_id": "adz_5983734064",
+      "title": "Data Analyst",
+      "company": "Smiths Detection",
+      "url": "https://www.adzuna.in/details/5983734064"
+    },
+    {
+      "posting_id": "adz_5984919007",
+      "title": "Product Development Data Analyst and Client Reporting Specialist, Assistant Vice President",
+      "company": "State Street",
+      "url": "https://www.adzuna.in/details/5984919007"
+    },
+    {
+      "posting_id": "adz_5986177203",
+      "title": "(Senior) Data Analyst",
+      "company": "Euromonitor",
+      "url": "https://www.adzuna.in/details/5986177203"
+    },
+    {
+      "posting_id": "adz_5986479610",
+      "title": "Data Visualization - Analyst",
+      "company": "JPMorganChase",
+      "url": "https://www.adzuna.in/details/5986479610"
+    },
+    {
+      "posting_id": "adz_5987233012",
+      "title": "Sr. Data Analyst",
+      "company": "Time Hack Consulting",
+      "url": "https://www.adzuna.in/details/5987233012"
+    },
+    {
+      "posting_id": "adz_6000805227",
+      "title": "Data Analyst",
+      "company": "Kyndryl",
+      "url": "https://www.adzuna.in/details/6000805227"
+    }
+  ],
+  "narrative_source": "mixed",
+  "data_source": "Jobs data by Adzuna (https://www.adzuna.in)"
+}

@@ -27,6 +27,14 @@ def _tokens(text: str) -> list[str]:
     return [t for t in re.split(r"[^a-z0-9+#]+", normalize_title(text)) if t and t not in STOP]
 
 
+def _excluded_in(term: str, title_norm: str) -> bool:
+    """Whole-word match that keeps seniority words: STOP drops 'senior' and 'lead' for role
+    matching, which would make an approved exclusion like 'Senior' silently never apply."""
+    words = lambda t: [w for w in re.split(r"[^a-z0-9+#]+", normalize_title(t)) if w]  # noqa: E731
+    p = " ".join(words(term))
+    return bool(p) and f" {p} " in f" {' '.join(words(title_norm))} "
+
+
 def _phrase_in(phrase: str, title_norm: str) -> bool:
     p = " ".join(_tokens(phrase))
     return bool(p) and f" {p} " in f" {' '.join(_tokens(title_norm))} "
@@ -38,7 +46,7 @@ def rule_verdict(posting: Posting, plan: SearchPlan) -> RelevanceVerdict | None:
     title_tokens = set(_tokens(title))
 
     for term in plan.exclude_terms:
-        if term and _phrase_in(term, title):
+        if term and _excluded_in(term, title):
             return RelevanceVerdict(
                 posting_id=posting.posting_id, relevant=False, matched_role=None,
                 reason=f"Title contains excluded term '{term}'", confidence=Confidence.HIGH,

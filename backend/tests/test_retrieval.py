@@ -259,6 +259,22 @@ def test_model_chosen_calls_run_with_injected_location(adzuna_settings):
     assert view.values["postings_collected"] == 35 and view.values["duplicates_removed"] == 35
 
 
+def test_plan_exclusions_are_not_sent_to_the_api(adzuna_settings):
+    """Live Bangalore run: what_exclude=Senior Manager ... matched whole descriptions and cut
+    Adzuna's results from ~60 to 5. Exclusions apply to titles in the relevance step only."""
+    draft = PlanDraft(title_variants=["Data Analyst"], exclude_terms=["Senior", "Manager"], strategy="Core title.")
+    api = MockAdzuna(default=[adzuna_record(i, company=f"E{i}") for i in range(35)]
+                     + [adzuna_record(99, title="Senior Data Analyst", company="Big Co")])
+    llm = FakeLLMWithTools({"RequestInterpretation": [CLEAR], "PlanDraft": [draft]},
+                           tool_turns=[[{"args": {"query": "Data Analyst"}}]])
+    runner = ScoutRunner(build_graph(llm, adzuna_settings, InMemorySaver(), jobs_source=api.client(adzuna_settings)))
+    view = runner.resume(runner.start(HiringRequest(role="Data Analyst", location="Bangalore")).thread_id, True)
+
+    assert view.status == RunStatus.COMPLETED
+    assert all("what_exclude" not in r.url.params for r in api.requests)
+    assert view.values["postings_collected"] == 36 and view.values["relevant_postings"] == 35
+
+
 def test_too_few_postings_broadens_at_most_twice_then_continues(adzuna_settings):
     api = MockAdzuna(default=[adzuna_record(i, company=f"E{i}") for i in range(8)])
     turns = [
