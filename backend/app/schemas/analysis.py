@@ -22,6 +22,7 @@ class EmployerCount(BaseModel):
 class DemandAnalysis(BaseModel):
     window_days: int = Field(..., description="Date window of the last search round")
     api_reported_total: int | None = Field(None, description="Matches the jobs API reported for the core title (before relevance filtering)")
+    api_total_window_days: int | None = Field(None, description="Date window of the search that produced api_reported_total (the first round)")
     relevant_postings: int
     unique_employers: int
     unique_records: int

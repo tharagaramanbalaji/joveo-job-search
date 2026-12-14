@@ -13,6 +13,7 @@ from app.analysis.market import (
     analyse_demand,
     analyse_skills,
     api_reported_total,
+    api_total_window,
     normalize_salaries,
     seniority_from_title,
 )
@@ -175,6 +176,20 @@ def test_api_total_prefers_core_title_in_first_round():
             ToolCallRecord(query="Data Analyst", page=1, max_days_old=60, total_available=120)]),
     ]
     assert api_reported_total(attempts, "Data Analyst") == 61
+
+
+def test_api_total_is_scaled_by_its_own_round_window_not_the_widest():
+    """Live AI Intern run: total 14 came from the 30-day round, but broadening widened the
+    window to 90 days, and the volume was wrongly read as ~5 a month."""
+    attempts = [
+        SearchAttempt(round=0, started_at=NOW, max_days_old=30, tool_calls=[
+            ToolCallRecord(query="AI Intern", page=1, max_days_old=30, total_available=14)]),
+        SearchAttempt(round=2, started_at=NOW, max_days_old=90, tool_calls=[
+            ToolCallRecord(query="AI Intern", page=1, max_days_old=90, total_available=29)]),
+    ]
+    assert api_total_window(attempts) == 30
+    d = demand(window_days=90, api_reported_total=14, api_total_window_days=30)
+    assert volume_signal(d).value.startswith("~14 postings")
 
 
 def test_demand_counts_employers_recency_and_seniority():

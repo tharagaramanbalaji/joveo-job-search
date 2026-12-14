@@ -53,6 +53,12 @@ def api_reported_total(attempts: list[SearchAttempt], role: str) -> int | None:
     return max(totals) if totals else None
 
 
+def api_total_window(attempts: list[SearchAttempt]) -> int | None:
+    """The date window the API total was counted over: the first round's, not the widest one."""
+    first = [a.max_days_old for a in attempts if a.round == 0]
+    return first[0] if first else None
+
+
 def analyse_demand(
     postings: list[Posting],
     *,
@@ -86,6 +92,7 @@ def analyse_demand(
     return DemandAnalysis(
         window_days=window,
         api_reported_total=api_reported_total(attempts, plan.role),
+        api_total_window_days=api_total_window(attempts),
         relevant_postings=n,
         unique_employers=named_employers,
         unique_records=n,

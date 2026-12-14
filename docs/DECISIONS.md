@@ -48,13 +48,14 @@
 | D45 | 2026-12-14 | Posting URLs are stored without their query string | The live brief showed Adzuna adds `utm_source=<app_id>` to every redirect URL; the app ID must not reach briefs, samples or the UI | Implemented |
 | D46 | 2026-12-14 | Markdown is rendered only from the `MarketBrief` object, so JSON and Markdown cannot disagree | Assignment requires both formats | Implemented |
 | D47 | 2026-12-14 | Phase 6 verified with Gemini on the cached Bangalore data: prose fully accepted (`llm`), with no rejected text and every figure matching the analysis. The checks also caught BI vs Business Intelligence and case variants being split; these are now merged | Honest, traceable brief | Verified |
+| D48 | 2026-12-14 | First full live end-to-end run (AI Intern, India; real Adzuna and Gemini; both pauses answered): 29 postings, 17 relevant, broadened twice, outlook Favourable (Low). It used 9 Adzuna calls. It found a bug: the API total came from the 30-day first round but was scaled by the widest (90-day) window, so volume read ~5 a month instead of ~14. Now `api_total_window_days` keeps the first round's window. 'Duplicates removed' is relabelled 'repeat sightings' because broadened rounds re-see earlier postings | Live run, regression test added | Fixed |
 | D7 | 2026-12-14 | Copy the Incubyte project's `.claude/skills` (41), agents and impeccable hooks into this project | User request | Done |
 
 ## Status
-- **Completed:** Phases 0–6; 206 tests passing; Phases 4–6 verified with Gemini on real cached Adzuna data
+- **Completed:** Phases 0–6; 207 tests passing; Phases 4–6 verified with Gemini on real cached Adzuna data; one full live end-to-end run (D48)
 - **Remaining:** Phases 7–8 (web UI and API, samples, README and write-up)
 - **Known bugs:** none
-- **Technical risks:** 23 Adzuna calls left until activation; salary disclosure is about 2–6% in live data, so compensation evidence will be thin; skill counts come from 500-character snippets;, which threatens the live interview demo; the Jooble key covers the US site only (India returns 403); Gemini free-tier quotas are unknown under batch load; prompts are tested only with a scripted LLM so far
+- **Technical risks:** 14 Adzuna calls left (a broadened run costs about 9) until activation; salary disclosure is about 2–6% in live data, so compensation evidence will be thin; skill counts come from 500-character snippets;, which threatens the live interview demo; the Jooble key covers the US site only (India returns 403); Gemini free-tier quotas are unknown under batch load; prompts are tested only with a scripted LLM so far
 
 ## Commands
 - Backend tests: `cd backend; .venv\Scripts\python -m pytest`

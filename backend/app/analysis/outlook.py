@@ -55,7 +55,7 @@ def volume_signal(demand: DemandAnalysis) -> OutlookSignal:
     total = demand.api_reported_total
     if total is None:
         return OutlookSignal(name="Posting volume", value="unknown", points=0, note="The jobs API reported no total")
-    monthly = round(total * 30 / max(demand.window_days, 1))
+    monthly = round(total * 30 / max(demand.api_total_window_days or demand.window_days, 1))
     if monthly >= VOLUME_VERY_HIGH:
         points, note = 2, f">= {VOLUME_VERY_HIGH} a month: very high demand"
     elif monthly >= VOLUME_HIGH:
