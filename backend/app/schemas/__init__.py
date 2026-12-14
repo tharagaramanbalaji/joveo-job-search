@@ -27,7 +27,7 @@ from app.schemas.common import (
     Seniority,
     WorkArrangement,
 )
-from app.schemas.plan import PlanReview, SearchAttempt, SearchPlan, ToolCallRecord
+from app.schemas.plan import PlanDraft, PlanReview, SearchAttempt, SearchPlan, ToolCallRecord
 from app.schemas.posting import (
     ExtractedSkill,
     Posting,

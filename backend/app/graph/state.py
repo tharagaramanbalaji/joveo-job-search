@@ -13,7 +13,7 @@ field by field. Reducers are chosen deliberately:
 from __future__ import annotations
 
 import operator
-from typing import Annotated, TypedDict
+from typing import Annotated, Literal, TypedDict
 
 from app.schemas import (
     ClarificationExchange,
@@ -64,6 +64,15 @@ class ScoutState(TypedDict, total=False):
 
     plan_review_note: str | None
     """What happened at the plan-approval interrupt: approved as-is, edited, or feedback given."""
+
+    plan_decision: Literal["approved", "revise", "cancel", "invalid"] | None
+    """Outcome of the plan-approval pause; read by the routing function after that node."""
+
+    plan_feedback: str | None
+    """User feedback from a rejected plan; consumed by the next plan draft."""
+
+    plan_revisions: int
+    """How many times the plan was re-drafted after rejection; bounded to avoid an endless loop."""
 
     # ---- Retrieval --------------------------------------------------------------------------
     search_round: int

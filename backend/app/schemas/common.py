@@ -50,4 +50,5 @@ class RunStatus(str, Enum):
     RETRYING_SEARCH = "retrying_search"
     COMPLETED = "completed"
     INSUFFICIENT_DATA = "insufficient_data"
+    CANCELLED = "cancelled"
     FAILED = "failed"

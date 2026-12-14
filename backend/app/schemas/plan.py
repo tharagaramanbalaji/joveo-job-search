@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -10,7 +11,8 @@ from pydantic import BaseModel, Field, field_validator
 class SearchPlan(BaseModel):
     role: str
     title_variants: list[str] = Field(default_factory=list, max_length=8)
-    city: str
+    city: str = Field(..., description="Location passed to the jobs API: a city, or a region when location_scope='region'")
+    location_scope: Literal["city", "region"] = "city"
     region: str | None = None
     country_code: str = "in"
     max_days_old: int = Field(30, ge=1, le=365)
@@ -33,6 +35,16 @@ class SearchPlan(BaseModel):
                 seen.add(item.lower())
                 out.append(item)
         return out
+
+
+class PlanDraft(BaseModel):
+    """Structured LLM output for the plan node: only the parts that need language understanding.
+    Dates, targets, retries, location and currency are set in Python from config and the request."""
+
+    title_variants: list[str] = Field(..., min_length=1, max_length=6, description="Job titles employers actually use for this role, most common first")
+    exclude_terms: list[str] = Field(default_factory=list, max_length=6, description="Words that mark a different role, e.g. 'civil' for software engineers")
+    strategy: str = Field(..., description="1-2 sentences on how the search will proceed")
+    assumptions: list[str] = Field(default_factory=list)
 
 
 class PlanReview(BaseModel):

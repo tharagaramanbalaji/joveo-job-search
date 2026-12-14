@@ -1,0 +1,35 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	intake(intake)
+	interpret(interpret)
+	clarify(clarify)
+	plan(plan)
+	approve_plan(approve_plan)
+	fetch_postings(fetch_postings)
+	fail(fail)
+	cancel(cancel)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> intake;
+	approve_plan -.-> cancel;
+	approve_plan -.-> fetch_postings;
+	approve_plan -.-> plan;
+	clarify --> interpret;
+	intake -.-> fail;
+	intake -.-> interpret;
+	interpret -.-> clarify;
+	interpret -.-> fail;
+	interpret -.-> plan;
+	plan --> approve_plan;
+	cancel --> __end__;
+	fail --> __end__;
+	fetch_postings --> __end__;
+	approve_plan -.-> approve_plan;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+
