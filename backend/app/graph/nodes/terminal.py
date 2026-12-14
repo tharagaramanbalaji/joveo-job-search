@@ -23,6 +23,18 @@ def cancel(state: ScoutState) -> dict:
     return {"status": RunStatus.CANCELLED, "stage": "cancel"}
 
 
-def fetch_postings_placeholder(state: ScoutState) -> dict:
-    """Replaced in Phase 3 by the LLM tool-calling fetch node. Kept so the graph runs end to end."""
-    return {"stage": "fetch_postings", "status": RunStatus.COMPLETED}
+def no_data(state: ScoutState) -> dict:
+    """Every search round returned zero usable postings: stop and explain, never fabricate."""
+    plan = state.get("plan")
+    where = f"{plan.role} in {plan.city}" if plan else "this request"
+    rounds = len(state.get("search_attempts", []))
+    return {
+        "status": RunStatus.INSUFFICIENT_DATA,
+        "stage": "no_data",
+        "errors": [f"No usable job postings were found for {where} after {rounds} search round(s)."],
+    }
+
+
+def analyse_placeholder(state: ScoutState) -> dict:
+    """Replaced in Phases 4-6 by relevance, extraction, analysis and the brief."""
+    return {"stage": "analyse", "status": RunStatus.COMPLETED}

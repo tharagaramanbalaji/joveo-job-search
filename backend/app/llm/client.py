@@ -32,6 +32,10 @@ class LLMError(RuntimeError):
 class StructuredLLM(Protocol):
     def structured(self, schema: type[T], system: str, user: str, *, tier: Tier = "reasoning") -> T: ...
 
+    def chat_model(self, tier: Tier = "reasoning"):
+        """Raw LangChain chat model, for ``bind_tools`` (tool calling)."""
+        ...
+
 
 def invoke_with_retries(
     attempt: Callable[[str], T],

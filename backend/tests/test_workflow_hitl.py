@@ -9,6 +9,7 @@ from __future__ import annotations
 import pytest
 from langgraph.checkpoint.memory import InMemorySaver
 
+from app.config import Settings
 from app.graph.builder import build_graph
 from app.graph.nodes.clarification import apply_guards, normalize_answers
 from app.graph.routing import route_after_interpret, route_after_plan_review
@@ -21,7 +22,7 @@ from app.schemas import (
     RequestInterpretation,
     RunStatus,
 )
-from tests.conftest import FakeLLM
+from tests.conftest import FakeLLMWithTools, MockAdzuna, adzuna_record
 
 # ---------- scripted LLM outputs ----------
 
@@ -53,8 +54,11 @@ SE_DRAFT = PlanDraft(title_variants=["Software Engineer", "Software Developer"],
 
 
 def make_runner(script, settings, checkpointer=None):
-    llm = FakeLLM(script)
-    graph = build_graph(llm, settings, checkpointer or InMemorySaver())
+    """Phase 2 tests focus on the pauses; retrieval gets a healthy mock API with 40 postings."""
+    settings = Settings(_env_file=None, adzuna_app_id="test-id", adzuna_app_key="test-key")
+    llm = FakeLLMWithTools(script, tool_turns=[[{"args": {"query": "Data Analyst"}}]])
+    api = MockAdzuna(default=[adzuna_record(i, company=f"Employer {i}") for i in range(40)])
+    graph = build_graph(llm, settings, checkpointer or InMemorySaver(), jobs_client=api.client(settings))
     return ScoutRunner(graph), llm
 
 
@@ -82,7 +86,8 @@ def test_approving_plan_resumes_same_thread_to_completion(settings):
 
     assert done.thread_id == tid
     assert done.status == RunStatus.COMPLETED
-    assert done.stage == "fetch_postings"
+    assert done.stage == "analyse"
+    assert done.values["postings_collected"] == 40
     assert done.values["plan_review_note"] == "Approved as proposed"
     # Resuming did not restart the graph: interpretation and planning ran once each.
     assert llm.counts == {"RequestInterpretation": 1, "PlanDraft": 1}

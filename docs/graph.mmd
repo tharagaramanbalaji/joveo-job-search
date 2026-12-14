@@ -11,6 +11,10 @@ graph TD;
 	plan(plan)
 	approve_plan(approve_plan)
 	fetch_postings(fetch_postings)
+	process_postings(process_postings)
+	broaden_search(broaden_search)
+	analyse(analyse)
+	no_data(no_data)
 	fail(fail)
 	cancel(cancel)
 	__end__([<p>__end__</p>]):::last
@@ -18,16 +22,22 @@ graph TD;
 	approve_plan -.-> cancel;
 	approve_plan -.-> fetch_postings;
 	approve_plan -.-> plan;
+	broaden_search --> fetch_postings;
 	clarify --> interpret;
+	fetch_postings --> process_postings;
 	intake -.-> fail;
 	intake -.-> interpret;
 	interpret -.-> clarify;
 	interpret -.-> fail;
 	interpret -.-> plan;
 	plan --> approve_plan;
+	process_postings -.-> analyse;
+	process_postings -.-> broaden_search;
+	process_postings -.-> no_data;
+	analyse --> __end__;
 	cancel --> __end__;
 	fail --> __end__;
-	fetch_postings --> __end__;
+	no_data --> __end__;
 	approve_plan -.-> approve_plan;
 	classDef default fill:#f2f0ff,line-height:1.2
 	classDef first fill-opacity:0

@@ -81,6 +81,12 @@ class ScoutState(TypedDict, total=False):
     search_attempts: Annotated[list[SearchAttempt], operator.add]
     """Per-round log: tool calls made, what was broadened, how many new postings arrived."""
 
+    raw_batch: list[dict]
+    """Raw API records from the latest fetch round ({query, record}); replaced each round."""
+
+    current_attempt: SearchAttempt | None
+    """The fetch round in progress; completed with counts by process_postings, then logged."""
+
     postings: Annotated[dict[str, Posting], merge_by_key]
     """All unique, normalized postings that passed city/date/quality filters, keyed by posting_id."""
 

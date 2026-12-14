@@ -109,7 +109,9 @@ def _public_values(values: dict) -> dict:
         if values.get(key) is not None:
             out[key] = values[key].model_dump(mode="json")
     out["clarifications"] = [c.model_dump(mode="json") for c in values.get("clarifications", [])]
-    for key in ("plan_review_note", "clarification_round", "search_round"):
+    out["search_attempts"] = [a.model_dump(mode="json") for a in values.get("search_attempts", [])]
+    out["postings_collected"] = len(values.get("postings") or {})
+    for key in ("plan_review_note", "clarification_round", "search_round", "duplicates_removed"):
         if key in values:
             out[key] = values[key]
     return out

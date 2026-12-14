@@ -16,7 +16,6 @@ class SearchPlan(BaseModel):
     region: str | None = None
     country_code: str = "in"
     max_days_old: int = Field(30, ge=1, le=365)
-    distance_km: int | None = Field(None, ge=1, le=100, description="Adzuna radius around the city; None = API default")
     target_postings: int = Field(50, ge=10, le=500)
     min_relevant_postings: int = Field(30, ge=1, le=500)
     max_retries: int = Field(2, ge=0, le=2)
@@ -59,8 +58,9 @@ class ToolCallRecord(BaseModel):
     query: str
     page: int
     max_days_old: int
-    distance_km: int | None = None
+    source: str = Field("llm", description="'llm' if the model chose this call, 'fallback' if Python did")
     returned: int = 0
+    total_available: int | None = Field(None, description="Adzuna's total match count for the query")
     error: str | None = None
 
 
@@ -69,7 +69,12 @@ class SearchAttempt(BaseModel):
 
     round: int
     started_at: datetime
+    max_days_old: int
     broadening: list[str] = Field(default_factory=list, description="What was changed vs. the previous round")
     tool_calls: list[ToolCallRecord] = Field(default_factory=list)
+    llm_rationale: str | None = Field(None, description="The model's stated reason for its tool calls")
+    raw_records: int = 0
+    duplicates: int = 0
+    excluded: dict[str, int] = Field(default_factory=dict, description="Filter reason -> count")
     new_unique_postings: int = 0
     relevant_after_round: int = 0

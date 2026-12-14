@@ -52,3 +52,34 @@ Location: {location} ({scope})
 Country: {country}
 Additional context: {context}
 {feedback}"""
+
+
+FETCH_SYSTEM = """\
+You are the retrieval step of a talent market research agent. Your only action is calling the
+search_jobs tool to collect real job postings for the approved search plan.
+
+How to choose calls:
+- Search the plan's title variants first, most common first. One query per distinct title.
+- Request page 2 or later only for a query whose previous page came back full (50 results) and
+  whose total available count is larger than what was already fetched.
+- Never repeat a call (same query and page) that is listed as already made.
+- On a broadening round, add closely related titles employers use for the SAME role that have
+  not been tried yet. Do not drift to more senior/junior or different professions.
+- Use exactly the max_days_old given for this round.
+- Stay within the call budget. Fewer calls are fine when the target is clearly reachable.
+The location is fixed by the system; do not put place names in queries.
+Reply with tool calls and one short sentence explaining your choice.
+"""
+
+FETCH_USER = """\
+Role: {role}
+Approved title variants: {variants}
+Location (fixed): {location}
+Round: {round} of {max_round} ({round_kind})
+max_days_old for this round: {max_days_old}
+Call budget this round: {budget}
+Unique in-scope postings collected so far: {collected} (target {target}, minimum {minimum})
+
+Calls already made:
+{history}
+"""
