@@ -62,7 +62,7 @@ backend/
   tests/          215 tests (scripted LLM, mocked APIs, real graph and checkpointer)
 frontend/         React + Vite + Tailwind web UI
 samples/          two recorded runs
-docs/             write-up, decision log, phase-0 analysis, graph diagram
+docs/             write-up, decision log, graph diagram
 ```
 
 ## Setup
