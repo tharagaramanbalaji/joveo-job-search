@@ -18,7 +18,8 @@ def clean_text(value: str | None) -> str:
     """Strip HTML tags/entities and collapse whitespace. Adzuna descriptions are HTML snippets."""
     if not value:
         return ""
-    return _SPACE.sub(" ", html.unescape(_TAG.sub(" ", value))).strip()
+    text = html.unescape(_TAG.sub(" ", value)).replace("\ufffd", " ")  # drop undecodable chars seen in live data
+    return _SPACE.sub(" ", text).strip()
 
 
 def normalize_title(title: str) -> str:

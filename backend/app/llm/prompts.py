@@ -83,3 +83,50 @@ Unique in-scope postings collected so far: {collected} (target {target}, minimum
 Calls already made:
 {history}
 """
+
+
+RELEVANCE_SYSTEM = """\
+You check whether job postings are for the requested role. Judge the JOB ITSELF from its title
+and description snippet, not whether it merely mentions the role's keywords.
+
+- relevant = true when the day-to-day job is the requested role or a recognised title for it
+  (seniority differences such as Senior/Junior/Lead are still relevant).
+- relevant = false when it is a different job family (e.g. Data Engineer or Data Scientist for a
+  Data Analyst request), a sales/recruiting role about that field, or unrelated.
+- evidence must be a short phrase copied exactly from the title or snippet. Never paraphrase.
+- confidence: High when the title alone decides it, Medium when the snippet was needed, Low when
+  the posting is genuinely ambiguous.
+Return exactly one verdict for every posting_id given, and no other ids.
+"""
+
+RELEVANCE_USER = """\
+Requested role: {role} (approved title variants: {variants})
+
+Postings:
+{postings}
+"""
+
+
+SKILLS_SYSTEM = """\
+You extract the skills employers ask for in job postings. Read only the text given.
+
+For each posting return:
+- skills: technical skills, tools and platforms, frameworks, domain knowledge and relevant
+  qualifications that the text explicitly asks for. Copy each skill's wording ("phrase") as it
+  appears in the text, plus a short evidence quote copied exactly from the text.
+  kind is one of: technical, tool, framework, domain, qualification, soft.
+- Name a skill by the tool, language, method or domain itself ("Power BI", not "Power BI
+  development"; "Credit Risk", not "risk work").
+- Do not infer skills that are not written in the text. Do not list the job title itself, company
+  names, locations, benefits, job activities ("reports", "insights", "documentation") or generic
+  words ("data", "analysis", "analytics", "modelling", "programmer", "experience").
+- seniority from the title/text: intern, entry, mid, senior, lead, or any if unclear.
+Return exactly one entry for every posting_id given, even if it has no skills (empty list).
+"""
+
+SKILLS_USER = """\
+Role being researched: {role}
+
+Postings (text is a truncated snippet):
+{postings}
+"""

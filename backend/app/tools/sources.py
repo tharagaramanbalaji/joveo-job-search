@@ -76,6 +76,7 @@ class FallbackSource:
             raise ValueError("at least one jobs source is required")
         self.sources = sources
         self.name = "+".join(s.name for s in sources)
+        self.cache_tag = ";".join(getattr(s, "cache_tag", "") for s in sources)
 
     def search(self, **kwargs) -> JobsPage:
         errors: list[JobsApiError] = []
@@ -107,7 +108,8 @@ class CachedSource:
         self.name = inner.name
 
     def _key(self, kwargs: dict) -> Path:
-        material = json.dumps({"source": self.inner.name, **kwargs}, sort_keys=True, default=str).lower()
+        tag = getattr(self.inner, "cache_tag", "")
+        material = json.dumps({"source": self.inner.name, "tag": tag, **kwargs}, sort_keys=True, default=str).lower()
         return self.cache_dir / f"{hashlib.sha256(material.encode()).hexdigest()[:32]}.json"
 
     def search(self, **kwargs) -> JobsPage:

@@ -162,7 +162,7 @@ class RetrievalNodes:
         round_no = state.get("search_round", 0)
         days = days_for_round(plan, round_no)
         budget = self.settings.max_tool_calls_per_round
-        already = made_calls(state.get("search_attempts", []))
+        already = made_calls(state.get("search_attempts", []))  # rounds are closed before the next fetch
         attempt = SearchAttempt(
             round=round_no,
             started_at=datetime.now(UTC),
@@ -234,14 +234,13 @@ class RetrievalNodes:
                 "duplicates": result.duplicates,
                 "excluded": result.excluded,
                 "new_unique_postings": len(result.new_postings),
-                "relevant_after_round": len(existing) + len(result.new_postings),
             }
         )
+        # The round stays open (current_attempt) until assess_relevance records its relevant count.
         return {
             "postings": result.new_postings,
             "duplicates_removed": state.get("duplicates_removed", 0) + result.duplicates,
-            "search_attempts": [attempt],
-            "current_attempt": None,
+            "current_attempt": attempt,
             "raw_batch": [],
             "stage": "process_postings",
         }

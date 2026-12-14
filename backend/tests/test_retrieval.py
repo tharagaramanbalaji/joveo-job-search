@@ -51,7 +51,7 @@ def test_client_sends_expected_params_and_parses(adzuna_settings):
     req = api.requests[0]
     assert req.url.path.endswith("/jobs/in/search/2")
     params = dict(req.url.params)
-    assert params["what"] == "data analyst" and params["where"] == "Bangalore"
+    assert params["title_only"] == "data analyst" and "what" not in params and params["where"] == "Bangalore"
     assert params["max_days_old"] == "30" and params["sort_by"] == "date"
     assert params["what_exclude"] == "intern" and params["results_per_page"] == "50"
     assert page.count == 812
@@ -252,7 +252,7 @@ def test_model_chosen_calls_run_with_injected_location(adzuna_settings):
     assert view.status == RunStatus.COMPLETED
     assert llm.tool_chat.bound == ["search_jobs"]
     assert {r.url.params["where"] for r in api.requests} == {"Bangalore"}
-    assert [r.url.params["what"] for r in api.requests] == ["Data Analyst", "BI Analyst"]
+    assert [r.url.params["title_only"] for r in api.requests] == ["Data Analyst", "BI Analyst"]
     attempt = view.values["search_attempts"][0]
     assert attempt["tool_calls"][0]["source"] == "llm" and attempt["llm_rationale"]
     # Both queries return the same 35 records: the second set is all duplicates.
@@ -288,7 +288,7 @@ def test_zero_results_ends_as_insufficient_data(adzuna_settings):
     view, _ = run_to_end(adzuna_settings, MockAdzuna(default=[]), [[{"args": {"query": "Data Analyst"}}]])
     assert view.status == RunStatus.INSUFFICIENT_DATA
     assert len(view.values["search_attempts"]) == 3
-    assert any("No usable job postings" in e for e in view.errors)
+    assert any("No relevant job postings" in e and "no usable postings" in e for e in view.errors)
 
 
 def test_bad_credentials_stop_without_retries(adzuna_settings):

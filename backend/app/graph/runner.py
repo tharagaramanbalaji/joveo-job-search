@@ -45,12 +45,12 @@ class RunView(BaseModel):
 
 
 class ScoutRunner:
-    def __init__(self, graph):
+    def __init__(self, graph, max_concurrency: int = 2):
         self.graph = graph
+        self.max_concurrency = max_concurrency  # caps parallel Send branches (free-tier LLM quotas)
 
-    @staticmethod
-    def _config(thread_id: str) -> dict:
-        return {"configurable": {"thread_id": thread_id}}
+    def _config(self, thread_id: str) -> dict:
+        return {"configurable": {"thread_id": thread_id}, "max_concurrency": self.max_concurrency}
 
     def start(self, request: HiringRequest, thread_id: str | None = None) -> RunView:
         thread_id = thread_id or str(uuid.uuid4())
@@ -111,6 +111,10 @@ def _public_values(values: dict) -> dict:
     out["clarifications"] = [c.model_dump(mode="json") for c in values.get("clarifications", [])]
     out["search_attempts"] = [a.model_dump(mode="json") for a in values.get("search_attempts", [])]
     out["postings_collected"] = len(values.get("postings") or {})
+    verdicts = values.get("relevance") or {}
+    out["relevant_postings"] = sum(1 for v in verdicts.values() if v.relevant)
+    out["skills_extracted_for"] = len(values.get("skill_results") or [])
+    out["skill_failures"] = len(values.get("failed_skill_posting_ids") or [])
     for key in ("plan_review_note", "clarification_round", "search_round", "duplicates_removed"):
         if key in values:
             out[key] = values[key]

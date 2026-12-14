@@ -82,3 +82,22 @@ class SkillBatchResult(BaseModel):
     """Structured LLM output for one skill-extraction batch."""
 
     postings: list[PostingSkills]
+
+
+class SkillMention(BaseModel):
+    """A validated skill on one posting (Python-built from the LLM's ExtractedSkill)."""
+
+    canonical: str
+    phrase: str
+    kind: str = "technical"
+    known: bool = Field(..., description="True if the canonical name came from the curated taxonomy")
+    evidence: str | None = None
+
+
+class PostingSkillSet(BaseModel):
+    """Validated extraction result for one posting; each canonical skill appears at most once."""
+
+    posting_id: str
+    seniority: Seniority = Seniority.ANY
+    skills: list[SkillMention] = Field(default_factory=list)
+    dropped_phrases: list[str] = Field(default_factory=list, description="Skills the model named but the text does not mention")

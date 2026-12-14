@@ -12,7 +12,10 @@ graph TD;
 	approve_plan(approve_plan)
 	fetch_postings(fetch_postings)
 	process_postings(process_postings)
+	assess_relevance(assess_relevance)
 	broaden_search(broaden_search)
+	start_analysis(start_analysis)
+	extract_skill_batch(extract_skill_batch)
 	analyse(analyse)
 	no_data(no_data)
 	fail(fail)
@@ -22,8 +25,12 @@ graph TD;
 	approve_plan -.-> cancel;
 	approve_plan -.-> fetch_postings;
 	approve_plan -.-> plan;
+	assess_relevance -.-> broaden_search;
+	assess_relevance -.-> no_data;
+	assess_relevance -. &nbsp;analyse&nbsp; .-> start_analysis;
 	broaden_search --> fetch_postings;
 	clarify --> interpret;
+	extract_skill_batch --> analyse;
 	fetch_postings --> process_postings;
 	intake -.-> fail;
 	intake -.-> interpret;
@@ -31,9 +38,9 @@ graph TD;
 	interpret -.-> fail;
 	interpret -.-> plan;
 	plan --> approve_plan;
-	process_postings -.-> analyse;
-	process_postings -.-> broaden_search;
-	process_postings -.-> no_data;
+	process_postings --> assess_relevance;
+	start_analysis -.-> analyse;
+	start_analysis -.-> extract_skill_batch;
 	analyse --> __end__;
 	cancel --> __end__;
 	fail --> __end__;

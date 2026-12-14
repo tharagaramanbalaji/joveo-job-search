@@ -23,7 +23,7 @@ from app.schemas import (
     MarketBrief,
     OutlookDecision,
     Posting,
-    PostingSkills,
+    PostingSkillSet,
     RelevanceVerdict,
     RequestInterpretation,
     RunStatus,
@@ -85,7 +85,8 @@ class ScoutState(TypedDict, total=False):
     """Raw API records from the latest fetch round ({query, record}); replaced each round."""
 
     current_attempt: SearchAttempt | None
-    """The fetch round in progress; completed with counts by process_postings, then logged."""
+    """The fetch round in progress: process_postings adds counts, assess_relevance adds the
+    relevant count and appends it to search_attempts."""
 
     postings: Annotated[dict[str, Posting], merge_by_key]
     """All unique, normalized postings that passed city/date/quality filters, keyed by posting_id."""
@@ -97,8 +98,8 @@ class ScoutState(TypedDict, total=False):
     relevance: Annotated[dict[str, RelevanceVerdict], merge_by_key]
     """Relevance verdict per posting_id, from deterministic rules or the LLM."""
 
-    skill_results: Annotated[list[PostingSkills], operator.add]
-    """Per-posting skills from parallel extraction batches (Send fan-out appends here)."""
+    skill_results: Annotated[list[PostingSkillSet], operator.add]
+    """Validated per-posting skills from parallel extraction batches (Send fan-out appends here)."""
 
     failed_skill_posting_ids: Annotated[list[str], operator.add]
     """Postings whose extraction failed after retries; excluded from skill stats and disclosed."""
@@ -131,4 +132,5 @@ class SkillBatchInput(TypedDict):
     """Private input for one parallel skill-extraction branch, dispatched with ``Send``."""
 
     batch_index: int
+    role: str
     postings: list[Posting]

@@ -119,7 +119,7 @@ class MockAdzuna:
 
     def handler(self, request: httpx.Request) -> httpx.Response:
         self.requests.append(request)
-        q = request.url.params.get("what", "").lower()
+        q = (request.url.params.get("title_only") or request.url.params.get("what", "")).lower()
         page = int(request.url.path.rstrip("/").split("/")[-1])
         pending = self.errors.get((q, page))
         if pending:

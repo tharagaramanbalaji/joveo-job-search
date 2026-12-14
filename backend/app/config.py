@@ -39,6 +39,7 @@ class Settings(BaseSettings):
     adzuna_base_url: str = "https://api.adzuna.com/v1/api"
     adzuna_timeout_seconds: float = Field(15.0, gt=0, le=120)
     adzuna_results_per_page: int = Field(50, ge=1, le=50)
+    adzuna_title_only: bool = Field(True, description="Match keywords in the job title only (Adzuna 'title_only'), not anywhere in the text")
     adzuna_call_budget: int = Field(25, ge=0, description="Max real Adzuna calls ever made from this machine; 0 = unlimited")
 
     # --- Jooble (backup source) ---

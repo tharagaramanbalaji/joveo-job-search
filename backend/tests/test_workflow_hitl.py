@@ -90,7 +90,7 @@ def test_approving_plan_resumes_same_thread_to_completion(settings):
     assert done.values["postings_collected"] == 40
     assert done.values["plan_review_note"] == "Approved as proposed"
     # Resuming did not restart the graph: interpretation and planning ran once each.
-    assert llm.counts == {"RequestInterpretation": 1, "PlanDraft": 1}
+    assert (llm.counts["RequestInterpretation"], llm.counts["PlanDraft"]) == (1, 1)
 
 
 # ---------- ambiguous request: Engineer, Texas ----------

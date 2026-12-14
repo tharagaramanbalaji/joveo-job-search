@@ -28,10 +28,15 @@ def no_data(state: ScoutState) -> dict:
     plan = state.get("plan")
     where = f"{plan.role} in {plan.city}" if plan else "this request"
     rounds = len(state.get("search_attempts", []))
+    found = len(state.get("postings") or {})
+    detail = (
+        f"{found} posting(s) were retrieved but none matched the role." if found
+        else "The jobs API returned no usable postings."
+    )
     return {
         "status": RunStatus.INSUFFICIENT_DATA,
         "stage": "no_data",
-        "errors": [f"No usable job postings were found for {where} after {rounds} search round(s)."],
+        "errors": [f"No relevant job postings were found for {where} after {rounds} search round(s). {detail}"],
     }
 
 

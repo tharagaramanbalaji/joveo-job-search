@@ -23,6 +23,10 @@ AdzunaPage = JobsPage
 class AdzunaClient:
     name = "adzuna"
 
+    @property
+    def cache_tag(self) -> str:
+        return f"title_only={self.settings.adzuna_title_only}"
+
     def __init__(
         self,
         settings: Settings,
@@ -60,12 +64,14 @@ class AdzunaClient:
         params: dict[str, Any] = {
             "app_id": self.settings.adzuna_app_id.get_secret_value(),
             "app_key": self.settings.adzuna_app_key.get_secret_value(),
-            "what": what,
             "where": where,
             "results_per_page": results_per_page or self.settings.adzuna_results_per_page,
             "sort_by": "date",
             "content-type": "application/json",
         }
+        # Plain 'what' matches anywhere in the posting text (a live check showed ~80% off-role
+        # results for "data analyst"); 'title_only' restricts matching to the job title.
+        params["title_only" if self.settings.adzuna_title_only else "what"] = what
         if max_days_old:
             params["max_days_old"] = max_days_old
         if what_exclude:

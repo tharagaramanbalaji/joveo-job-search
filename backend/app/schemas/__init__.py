@@ -32,6 +32,8 @@ from app.schemas.posting import (
     ExtractedSkill,
     Posting,
     PostingSkills,
+    PostingSkillSet,
+    SkillMention,
     RelevanceBatchResult,
     RelevanceVerdict,
     SalaryInfo,
