@@ -1,10 +1,12 @@
-"""FastAPI entry point. Run routes are added in Phase 7; Phase 1 exposes health only."""
+"""FastAPI entry point: health plus the run routes in ``app.api.runs``."""
 
 from __future__ import annotations
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.runs import RunManager
+from app.api.runs import router as runs_router
 from app.config import get_settings
 from app.logging_setup import configure_logging
 
@@ -18,6 +20,22 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(runs_router)
+
+
+def _build_manager() -> RunManager:
+    """Built on first use, so the server (and /api/health) starts even when keys are missing."""
+    from langgraph.checkpoint.memory import InMemorySaver
+
+    from app.graph.builder import build_graph
+    from app.graph.runner import ScoutRunner
+    from app.llm.client import ChatModelLLM
+
+    graph = build_graph(ChatModelLLM(settings), settings, InMemorySaver())
+    return RunManager(ScoutRunner(graph))
+
+
+app.state.run_manager_factory = _build_manager
 
 
 @app.get("/api/health")

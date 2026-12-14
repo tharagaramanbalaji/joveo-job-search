@@ -1,1 +1,127 @@
 @import "tailwindcss";
+
+/* Self-hosted variable fonts (public/fonts). One file per subset covers every weight. */
+@font-face {
+  font-family: "Figtree";
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/fonts/figtree-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Figtree";
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/fonts/figtree-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+
+  /* Shell */
+  --color-ink: #14213d;
+  --color-ink-raised: #22345b;
+  --color-ink-line: #2f4270;
+  --color-rail-text: #c3cde0;
+  --color-rail-muted: #8d9bb8;
+
+  /* Note sheets */
+  --color-ground: #f4f5f7;
+  --color-rule: #dde2ea;
+  --color-rule-soft: #edf0f4;
+  --color-body: #2a3552;
+  --color-muted: #56637f;
+
+  /* One accent: footnote marks, links, primary actions */
+  --color-mark: #2d5bd7;
+  --color-mark-strong: #2049b8;
+  --color-mark-wash: #e6ecfb;
+
+  /* Outlook, used only for the verdict */
+  --color-favourable: #0b7451;
+  --color-competitive: #9a5a00;
+  --color-hard: #b2223c;
+
+  /* Waiting-for-you state */
+  --color-wait: #8a5a00;
+  --color-wait-wash: #fdf4e3;
+  --color-wait-line: #f0d9ad;
+}
+
+html {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-mark-wash);
+  color: var(--color-ink);
+}
+
+input,
+select,
+textarea {
+  caret-color: var(--color-mark);
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-mark);
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+/* Signature move: a footnote jump briefly marks the cited source. */
+@keyframes source-flash {
+  from {
+    background-color: var(--color-mark-wash);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+.source-flash {
+  animation: source-flash 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .source-flash {
+    animation: none;
+    background-color: var(--color-mark-wash);
+  }
+}
