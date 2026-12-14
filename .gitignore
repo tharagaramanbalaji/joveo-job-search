@@ -1,0 +1,35 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local Claude tooling (kept out of the public repo, decision D10)
+.claude/
+skills-lock.json
+.impeccable/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Run artefacts (samples/ is committed deliberately)
+backend/runs/
+*.log
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Assessment brief must never be committed
+*Assessment*.pdf
