@@ -1,7 +1,7 @@
 """Logging configuration with a redaction filter.
 
 Adzuna authenticates with ``app_id``/``app_key`` query parameters, so request URLs contain
-secrets. The filter scrubs them (and Anthropic-style keys) from every log record, including
+secrets. The filter scrubs them (and Gemini/Anthropic keys) from every log record, including
 messages emitted by httpx.
 """
 
@@ -13,6 +13,7 @@ import re
 _REDACTIONS = [
     (re.compile(r"(app_(?:id|key)=)[^&\s\"']+", re.IGNORECASE), r"\1***"),
     (re.compile(r"sk-ant-[A-Za-z0-9_\-]+"), "sk-ant-***"),
+    (re.compile(r"AIza[0-9A-Za-z_\-]{20,}"), "AIza***"),  # Google / Gemini API keys
     (re.compile(r"(x-api-key[\"']?\s*[:=]\s*[\"']?)[^\s\"',}]+", re.IGNORECASE), r"\1***"),
 ]
 

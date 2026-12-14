@@ -1,6 +1,8 @@
 # Orchestration and LLM
 langgraph==1.3.3
 langchain-core==1.9.4
+langchain-google-genai==4.6.0
+# Optional alternative provider (SCOUT_LLM_PROVIDER=anthropic)
 langchain-anthropic==1.9.1
 
 # Schemas and configuration

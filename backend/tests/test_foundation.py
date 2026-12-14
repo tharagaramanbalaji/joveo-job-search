@@ -48,10 +48,26 @@ def test_retries_capped_at_two_per_assignment():
 
 
 def test_missing_credentials_reports_names_not_values():
-    s = make_settings(anthropic_api_key="sk-ant-real", adzuna_app_id="change-me")
+    s = make_settings(google_api_key="AIzaRealKeyValue", adzuna_app_id="change-me")
     missing = s.missing_credentials()
     assert missing == ["ADZUNA_APP_ID", "ADZUNA_APP_KEY"]
-    assert "sk-ant-real" not in repr(s)
+    assert "AIzaRealKeyValue" not in repr(s)
+
+
+def test_missing_credentials_follow_the_selected_provider():
+    assert make_settings().missing_credentials()[0] == "GOOGLE_API_KEY"
+    assert make_settings(llm_provider="anthropic").missing_credentials()[0] == "ANTHROPIC_API_KEY"
+
+
+def test_gemini_api_key_env_alias(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "AIzaFromAlias")
+    assert make_settings().google_api_key.get_secret_value() == "AIzaFromAlias"
+
+
+def test_default_models_are_gemini():
+    s = make_settings()
+    assert s.llm_provider == "google"
+    assert s.reasoning_model.startswith("gemini") and s.extraction_model.startswith("gemini")
 
 
 # ---------- redaction ----------
@@ -59,6 +75,10 @@ def test_missing_credentials_reports_names_not_values():
 def test_redacts_adzuna_credentials_in_urls():
     url = "https://api.adzuna.com/v1/api/jobs/in/search/1?app_id=abc123&app_key=SECRET&what=data"
     assert redact(url) == "https://api.adzuna.com/v1/api/jobs/in/search/1?app_id=***&app_key=***&what=data"
+
+
+def test_redacts_google_key():
+    assert "SECRETPART" not in redact("url?key=AIzaSyA1234567890SECRETPART_abc")
 
 
 def test_redacts_anthropic_key():
@@ -151,3 +171,18 @@ def test_state_reducers_in_a_compiled_graph_with_checkpointer():
     saved = app.get_state(cfg).values
     assert isinstance(saved["postings"]["p1"], Posting)
     assert isinstance(saved["request"], HiringRequest)
+
+
+def test_build_chat_model_uses_gemini_without_network():
+    from app.llm.client import build_chat_model
+
+    model = build_chat_model(make_settings(google_api_key="AIzaTestKey"), "gemini-flash-latest")
+    assert type(model).__name__ == "ChatGoogleGenerativeAI"
+    assert model.temperature == 0
+
+
+def test_build_chat_model_without_key_raises_llm_error():
+    from app.llm.client import LLMError, build_chat_model
+
+    with pytest.raises(LLMError):
+        build_chat_model(make_settings(), "gemini-flash-latest")

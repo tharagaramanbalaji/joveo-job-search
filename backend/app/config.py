@@ -8,8 +8,9 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
-from pydantic import Field, SecretStr, model_validator
+from pydantic import AliasChoices, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -23,10 +24,13 @@ class Settings(BaseSettings):
         populate_by_name=True,
     )
 
-    # --- LLM ---
+    # --- LLM (Gemini by default; Claude supported by switching SCOUT_LLM_PROVIDER) ---
+    llm_provider: Literal["google", "anthropic"] = Field("google", alias="SCOUT_LLM_PROVIDER")
+    google_api_key: SecretStr | None = Field(None, validation_alias=AliasChoices("GOOGLE_API_KEY", "GEMINI_API_KEY"))
     anthropic_api_key: SecretStr | None = None
-    reasoning_model: str = Field("claude-sonnet-5-5", alias="SCOUT_REASONING_MODEL")
-    extraction_model: str = Field("claude-haiku-5-5", alias="SCOUT_EXTRACTION_MODEL")
+    reasoning_model: str = Field("gemini-flash-latest", alias="SCOUT_REASONING_MODEL")
+    extraction_model: str = Field("gemini-flash-lite-latest", alias="SCOUT_EXTRACTION_MODEL")
+    llm_max_concurrency: int = Field(2, alias="SCOUT_LLM_MAX_CONCURRENCY", ge=1, le=10)
 
     # --- Adzuna ---
     adzuna_app_id: SecretStr | None = None
@@ -66,8 +70,9 @@ class Settings(BaseSettings):
 
     def missing_credentials(self) -> list[str]:
         """Names of required credentials that are absent. Values are never returned."""
+        llm_key = "google_api_key" if self.llm_provider == "google" else "anthropic_api_key"
         missing = []
-        for name in ("anthropic_api_key", "adzuna_app_id", "adzuna_app_key"):
+        for name in (llm_key, "adzuna_app_id", "adzuna_app_key"):
             value = getattr(self, name)
             if value is None or value.get_secret_value() in ("", "change-me"):
                 missing.append(name.upper())

@@ -8,7 +8,7 @@
 | D4 | 2026-12-14 | The LLM extracts per-posting facts; Python computes every statistic | Traceability of every number | Agreed |
 | D5 | 2026-12-14 | At most 2 clarification rounds, then proceed with assumptions recorded in the run notes | Covers the "vague answer" edge case without an infinite loop | Implemented (Phase 2) |
 | D6 | 2026-12-14 | Jobs API is Adzuna; the UI and report carry an Adzuna attribution | Recommended by the assignment; required by Adzuna's terms | Pending live check (India) |
-| D8 | 2026-12-14 | LLM: Claude via langchain-anthropic (Sonnet for reasoning and the brief, Haiku for batch extraction) | User choice | Agreed |
+| D8 | 2026-12-14 | ~~LLM: Claude via langchain-anthropic~~ Superseded by D20 | User has no Anthropic key | Superseded |
 | D9 | 2026-12-14 | Frontend: React + Vite + TypeScript + Tailwind; backend: FastAPI | User choice | Agreed |
 | D10 | 2026-12-14 | Git-ignore `.claude/` and `skills-lock.json` | Keep the public repo focused | Agreed |
 | D11 | 2026-12-14 | Pin exact backend versions (langgraph 1.3.3, langchain-core 1.9.4, langchain-anthropic 1.9.1); venv + requirements.txt | Reviewers can reproduce; uv not installed | Agreed |
@@ -20,13 +20,15 @@
 | D17 | 2026-12-14 | `ScoutRunner` derives status from the checkpoint's real interrupt payload and resumes with `Command(resume=...)` on the same thread | No simulated pauses; the API and tests share one controller | Implemented |
 | D18 | 2026-12-14 | A location outside Adzuna's countries (e.g. Tokyo) ends the run with an explanation instead of guessing | Graceful failure instead of garbage | Implemented |
 | D19 | 2026-12-14 | LLM calls go through the `StructuredLLM` protocol: up to 2 attempts with the validation error fed back, then a fallback model; nodes catch `LLMError` and degrade (literal reading, role-only plan) | Malformed-output handling (good to have); the graph is testable without an API key | Implemented |
+| D20 | 2026-12-14 | LLM: Google Gemini via `langchain-google-genai` (`gemini-flash-latest` for reasoning, `gemini-flash-lite-latest` for extraction; both configurable). Claude stays available via `SCOUT_LLM_PROVIDER=anthropic` | User choice: Gemini key available, free tier. Moving aliases avoid hard-coding a model ID we could not verify | Agreed; model IDs to verify live with `scripts/check_llm.py` |
+| D21 | 2026-12-14 | Free-tier guard: `SCOUT_LLM_MAX_CONCURRENCY=2` caps parallel batch calls; SDK retries handle 429s; about 15 LLM calls are budgeted per run | Gemini free-tier quotas are per model, low and change often | Agreed |
 | D7 | 2026-12-14 | Copy the Incubyte project's `.claude/skills` (41), agents and impeccable hooks into this project | User request | Done |
 
 ## Status
 - **Completed:** Phase 0, Phase 1 (foundation), Phase 2 (core graph + two HITL pauses); 42 tests passing
 - **Remaining:** Phases 3–8 (`fetch_postings` is a placeholder until Phase 3)
 - **Known bugs:** none
-- **Technical risks:** Adzuna India coverage and rate limits not yet verified live; `temperature=0` and the model IDs are not yet verified against the live Anthropic API; prompts are tested only with a scripted LLM so far
+- **Technical risks:** Adzuna India coverage and rate limits not yet verified live; the Gemini model aliases, free-tier quotas and structured-output behaviour are not yet verified live; prompts are tested only with a scripted LLM so far
 
 ## Commands
 - Backend tests: `cd backend; .venv\Scripts\python -m pytest`

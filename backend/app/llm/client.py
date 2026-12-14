@@ -6,7 +6,7 @@ scripted fake. The Anthropic implementation adds:
 
 * retries on malformed output, feeding the validation error back to the model;
 * a fallback model when the primary keeps failing (assignment "good to have");
-* SDK-level retries/timeouts for transient API errors.
+* SDK-level retries/timeouts for transient API errors (including free-tier 429s).
 """
 
 from __future__ import annotations
@@ -68,8 +68,11 @@ def _short(exc: Exception | None, limit: int = 300) -> str:
     return text if len(text) <= limit else text[:limit] + "..."
 
 
-class AnthropicLLM:
-    """``StructuredLLM`` backed by Claude through langchain-anthropic."""
+class ChatModelLLM:
+    """``StructuredLLM`` backed by a LangChain chat model: Gemini (default) or Claude.
+
+    The provider is a config switch so the graph, prompts and schemas are provider-independent.
+    """
 
     def __init__(self, settings: Settings, max_attempts: int = 2):
         self._settings = settings
@@ -78,19 +81,7 @@ class AnthropicLLM:
 
     def _chat(self, model_name: str):
         if model_name not in self._models:
-            from langchain_anthropic import ChatAnthropic  # imported lazily: tests never need it
-
-            key = self._settings.anthropic_api_key
-            if key is None:
-                raise LLMError("ANTHROPIC_API_KEY is not configured")
-            self._models[model_name] = ChatAnthropic(
-                model=model_name,
-                api_key=key,
-                temperature=0,
-                max_tokens=4096,
-                timeout=60,
-                max_retries=3,  # SDK retries 429/5xx with backoff
-            )
+            self._models[model_name] = build_chat_model(self._settings, model_name)
         return self._models[model_name]
 
     def chat_model(self, tier: Tier = "reasoning"):
@@ -118,7 +109,29 @@ class AnthropicLLM:
             except LLMError as exc:
                 errors.append(str(exc))
                 log.warning("Falling back from %s: %s", model_name, exc)
-            except Exception as exc:  # API errors after SDK retries (auth, overload, timeout)
+            except Exception as exc:  # API errors after SDK retries (auth, quota, overload, timeout)
                 errors.append(f"{model_name}: {type(exc).__name__}: {_short(exc)}")
                 log.warning("LLM call failed on %s: %s", model_name, type(exc).__name__)
         raise LLMError("; ".join(errors))
+
+
+def build_chat_model(settings: Settings, model_name: str):
+    """Create the provider's chat model. Imports are lazy so tests never need the SDKs."""
+    common = {"temperature": 0, "max_retries": 3}
+    if settings.llm_provider == "google":
+        from langchain_google_genai import ChatGoogleGenerativeAI
+
+        if settings.google_api_key is None:
+            raise LLMError("GOOGLE_API_KEY is not configured")
+        return ChatGoogleGenerativeAI(
+            model=model_name,
+            google_api_key=settings.google_api_key,
+            max_output_tokens=8192,
+            timeout=90,
+            **common,
+        )
+    from langchain_anthropic import ChatAnthropic
+
+    if settings.anthropic_api_key is None:
+        raise LLMError("ANTHROPIC_API_KEY is not configured")
+    return ChatAnthropic(model=model_name, api_key=settings.anthropic_api_key, max_tokens=4096, timeout=60, **common)
