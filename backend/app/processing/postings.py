@@ -39,6 +39,21 @@ class ProcessResult(BaseModel):
 _FRACTION = re.compile(r"(\.\d{6})\d+")
 
 
+
+TRACKING_URL_KEYS = ("redirect_url", "link")
+
+
+def strip_query(url: str | None) -> str | None:
+    """Drop the query string. Adzuna puts the caller's app_id in ``utm_source`` on every
+    redirect URL, so URLs are stored and shown without it."""
+    if not url:
+        return url
+    return url.split("?", 1)[0]
+
+
+def sanitize_raw(raw: dict) -> dict:
+    return {k: strip_query(v) if k in TRACKING_URL_KEYS and isinstance(v, str) else v for k, v in raw.items()}
+
 def parse_created(value: Any) -> datetime | None:
     if not isinstance(value, str) or not value:
         return None
@@ -81,7 +96,7 @@ def normalize_adzuna_record(raw: dict, *, query: str, fetch_round: int, country:
         posting_id=f"adz_{source_id}",
         source="adzuna",
         source_id=source_id,
-        url=raw.get("redirect_url"),
+        url=strip_query(raw.get("redirect_url")),
         title=title,
         normalized_title=normalize_title(title),
         company=company,
@@ -101,7 +116,7 @@ def normalize_adzuna_record(raw: dict, *, query: str, fetch_round: int, country:
         ),
         found_by_query=query,
         fetch_round=fetch_round,
-        raw=raw,
+        raw=sanitize_raw(raw),
     )
 
 
@@ -121,7 +136,7 @@ def normalize_jooble_record(raw: dict, *, query: str, fetch_round: int, country:
         posting_id=f"jbl_{source_id}",
         source="jooble",
         source_id=source_id,
-        url=link,
+        url=strip_query(link),
         title=title,
         normalized_title=normalize_title(title),
         company=company,
@@ -134,7 +149,7 @@ def normalize_jooble_record(raw: dict, *, query: str, fetch_round: int, country:
         salary=SalaryInfo(raw_text=salary_text, currency=currency_for_country(country, "INR")),
         found_by_query=query,
         fetch_round=fetch_round,
-        raw=raw,
+        raw=sanitize_raw(raw),
     )
 
 

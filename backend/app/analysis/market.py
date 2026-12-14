@@ -9,6 +9,7 @@ from datetime import UTC, datetime
 
 from app.analysis.confidence import demand_confidence, salary_confidence, skills_confidence
 from app.analysis.salary import normalize_salary, salary_stats
+from app.processing.skills import skill_key
 from app.schemas import (
     CompensationAnalysis,
     DemandAnalysis,
@@ -140,19 +141,27 @@ def analyse_skills(
     kinds: dict[str, Counter] = defaultdict(Counter)
     variants: dict[str, set[str]] = defaultdict(set)
     examples: dict[str, list[str]] = defaultdict(list)
+    names: dict[str, Counter] = defaultdict(Counter)
     for s in sets:
-        for m in s.skills:  # already one per canonical skill per posting
-            counts[m.canonical] += 1
-            kinds[m.canonical][m.kind] += 1
-            variants[m.canonical].add(m.phrase)
-            if len(examples[m.canonical]) < 5:
-                examples[m.canonical].append(s.posting_id)
+        seen: set[str] = set()
+        for m in s.skills:
+            key = skill_key(m.canonical)  # merges case variants of unknown skills
+            if key in seen:
+                continue
+            seen.add(key)
+            names[key][m.canonical] += 1
+            counts[key] += 1
+            kinds[key][m.kind] += 1
+            variants[key].add(m.phrase)
+            if len(examples[key]) < 5:
+                examples[key].append(s.posting_id)
 
-    def stat(name: str) -> SkillStat:
+    def stat(key: str) -> SkillStat:
+        name = max(names[key].items(), key=lambda kv: (kv[1], kv[0] != kv[0].lower()))[0]
         return SkillStat(
-            skill=name, kind=kinds[name].most_common(1)[0][0], postings=counts[name],
-            share=round(counts[name] / analysed, 3) if analysed else 0.0,
-            variants_seen=sorted(variants[name]), example_posting_ids=examples[name],
+            skill=name, kind=kinds[key].most_common(1)[0][0], postings=counts[key],
+            share=round(counts[key] / analysed, 3) if analysed else 0.0,
+            variants_seen=sorted(variants[key]), example_posting_ids=examples[key],
         )
 
     ranked = [stat(name) for name, _ in counts.most_common()]

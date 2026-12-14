@@ -45,6 +45,6 @@ def analyse_market(state: ScoutState) -> dict:
         "compensation": compensation,
         "skills": skills,
         "outlook": outlook,
-        "status": RunStatus.COMPLETED,
+        "status": RunStatus.RUNNING,
         "stage": "analyse",
     }

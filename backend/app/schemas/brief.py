@@ -30,6 +30,7 @@ class EvidenceRef(BaseModel):
 
 
 class Insight(BaseModel):
+    fact_id: str = Field(..., description="ID of the Python-computed fact this insight states")
     dimension: str = Field(..., description="demand | compensation | skills | outlook")
     finding: str
     confidence: Confidence
@@ -78,13 +79,19 @@ class RunNotes(BaseModel):
     errors: list[str] = Field(default_factory=list)
 
 
+class NarrativeInsight(BaseModel):
+    fact_id: str = Field(..., description="The fact this sentence restates, e.g. 'demand_volume'")
+    finding: str = Field(..., description="One or two plain sentences for a recruiter; numbers copied exactly from the fact")
+
+
 class BriefNarrative(BaseModel):
-    """Structured LLM output for the brief-writing node. Prose only; numbers come from Python."""
+    """Structured LLM output for the brief-writing node. Prose only: it rewords Python-computed
+    facts and may not introduce numbers, confidence levels or a different outlook label."""
 
     summary: str = Field(..., description="2-3 sentences")
-    insights: list[Insight] = Field(default_factory=list, max_length=10)
+    insights: list[NarrativeInsight] = Field(default_factory=list, max_length=12)
     outlook_reason: str = Field(..., description="One line explaining the rules-engine label")
-    recommendation_notes: list[str] = Field(default_factory=list, max_length=5)
+    recommendation_notes: list[str] = Field(default_factory=list, max_length=4)
 
 
 class MarketBrief(BaseModel):
@@ -103,4 +110,5 @@ class MarketBrief(BaseModel):
     outlook_decision: OutlookDecision
     run_notes: RunNotes
     evidence: list[EvidenceRef] = Field(default_factory=list)
+    narrative_source: str = Field("llm", description="'llm', 'mixed' (some LLM text rejected) or 'template'")
     data_source: str = "Jobs data by Adzuna (https://www.adzuna.in)"

@@ -86,7 +86,7 @@ def test_approving_plan_resumes_same_thread_to_completion(settings):
 
     assert done.thread_id == tid
     assert done.status == RunStatus.COMPLETED
-    assert done.stage == "analyse"
+    assert done.stage == "write_brief"
     assert done.values["postings_collected"] == 40
     assert done.values["plan_review_note"] == "Approved as proposed"
     # Resuming did not restart the graph: interpretation and planning ran once each.

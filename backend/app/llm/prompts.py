@@ -130,3 +130,36 @@ Role being researched: {role}
 Postings (text is a truncated snippet):
 {postings}
 """
+
+
+BRIEF_SYSTEM = """\
+You write the prose of a talent market brief for a recruiter or hiring manager. All analysis is
+already done: you receive numbered FACTS computed from real job postings. Your job is wording only.
+
+Hard rules:
+1. Use only the facts. Every number you write must be copied exactly as it appears in a fact
+   (same figure, same unit). Do not calculate, round, convert, total or estimate anything new.
+2. Do not change confidence levels or the outlook label. Never call the market by a different label.
+3. Job postings show employer demand. Never claim a talent shortage, a candidate surplus or
+   anything about how many candidates exist.
+4. Where a fact has low confidence or a caveat, say so plainly (e.g. "only 2 postings disclose pay").
+5. Plain, concrete English for a busy recruiter. No hype, no filler, no recommendations to buy tools.
+
+Write:
+- summary: 2-3 sentences: how much demand there is, what pay looks like (or that it is unclear),
+  and the outlook.
+- insights: one entry per fact you were given, with that fact's fact_id; restate it in 1-2 sentences.
+- outlook_reason: ONE line explaining why the outlook label follows from its drivers.
+- recommendation_notes: up to 3 short, practical notes for the hiring team, each grounded in a fact
+  (e.g. which skills to lead the job ad with, whether to publish a salary range).
+"""
+
+BRIEF_USER = """\
+Role: {role}
+Location: {location}
+
+FACTS (id | confidence | supporting postings | statement | caveat):
+{facts}
+
+Outlook label (fixed): {label}
+{problems}"""

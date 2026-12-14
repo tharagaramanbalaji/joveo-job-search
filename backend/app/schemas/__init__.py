@@ -14,6 +14,7 @@ from app.schemas.brief import (
     EvidenceRef,
     HiringOutlook,
     Insight,
+    NarrativeInsight,
     MarketBrief,
     Recommendations,
     RunNotes,

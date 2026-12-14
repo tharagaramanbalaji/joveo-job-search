@@ -308,7 +308,7 @@ def test_graph_produces_analysis_from_posting_data(adzuna_settings):
     view = runner.resume(runner.start(HiringRequest(role="Data Analyst", location="Bangalore")).thread_id, True)
 
     comp, dem, sk, out = (view.values[k] for k in ("compensation", "demand", "skills", "outlook"))
-    assert view.status == "completed" and view.stage == "analyse"
+    assert view.status == "completed" and view.stage == "write_brief"
     assert comp["disclosed"]["count"] == 6 and comp["disclosure_rate"] == round(6 / 35, 3)
     assert comp["disclosed"]["median"] == 1_225_000  # mid-points 1.2M..1.25M step 10k -> median of 6
     assert dem["relevant_postings"] == 35 and dem["api_reported_total"] == 35

@@ -114,7 +114,7 @@ class CachedSource:
 
     def search(self, **kwargs) -> JobsPage:
         path = self._key(kwargs)
-        if path.exists() and time.time() - path.stat().st_mtime < self.ttl_seconds:
+        if self.ttl_seconds > 0 and path.exists() and time.time() - path.stat().st_mtime < self.ttl_seconds:
             try:
                 page = JobsPage.model_validate_json(path.read_text(encoding="utf-8"))
                 log.info("Cache hit for %s '%s' p%s", page.provider, kwargs.get("what"), kwargs.get("page"))

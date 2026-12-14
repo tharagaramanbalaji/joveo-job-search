@@ -273,7 +273,7 @@ def test_too_few_postings_broadens_at_most_twice_then_continues(adzuna_settings)
     assert [a["max_days_old"] for a in attempts] == [30, 60, 90]
     assert "Date range extended from 30 to 60 days" in attempts[1]["broadening"]
     assert {r.url.params["where"] for r in api.requests} == {"Bangalore"}   # never broadened location
-    assert view.status == RunStatus.COMPLETED and view.stage == "analyse"
+    assert view.status == RunStatus.COMPLETED and view.stage == "write_brief"
     assert view.values["postings_collected"] == 8
     assert "round 0" in llm.tool_chat.prompts[1]  # the model saw the history of earlier calls
 

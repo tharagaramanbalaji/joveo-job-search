@@ -30,6 +30,7 @@ SKILL_ALIASES: dict[str, list[str]] = {
     "Scala": ["scala"],
     # Spreadsheets / BI
     "Excel": ["excel", "ms excel", "microsoft excel", "advanced excel", "spreadsheets"],
+    "Business Intelligence": ["business intelligence", "bi"],
     "Power BI": ["power bi", "powerbi", "microsoft power bi", "power bi desktop"],
     "Tableau": ["tableau", "tableau desktop"],
     "Looker": ["looker"],

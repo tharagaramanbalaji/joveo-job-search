@@ -105,7 +105,7 @@ class ScoutRunner:
 
 def _public_values(values: dict) -> dict:
     out: dict[str, Any] = {}
-    for key in ("request", "interpretation", "plan", "demand", "compensation", "skills", "outlook"):
+    for key in ("request", "interpretation", "plan", "demand", "compensation", "skills", "outlook", "brief"):
         if values.get(key) is not None:
             out[key] = values[key].model_dump(mode="json")
     out["clarifications"] = [c.model_dump(mode="json") for c in values.get("clarifications", [])]
@@ -115,7 +115,7 @@ def _public_values(values: dict) -> dict:
     out["relevant_postings"] = sum(1 for v in verdicts.values() if v.relevant)
     out["skills_extracted_for"] = len(values.get("skill_results") or [])
     out["skill_failures"] = len(values.get("failed_skill_posting_ids") or [])
-    for key in ("plan_review_note", "clarification_round", "search_round", "duplicates_removed"):
+    for key in ("plan_review_note", "clarification_round", "search_round", "duplicates_removed", "brief_markdown"):
         if key in values:
             out[key] = values[key]
     return out

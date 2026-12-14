@@ -1,6 +1,6 @@
 """Assembles the StateGraph.
 
-Current shape (Phase 5; the brief is added after ``analyse`` in Phase 6):
+Current shape:
 
     START -> intake -?-> interpret -?-> plan -> approve_plan -?-> fetch_postings -> process_postings
                           |  ^                  ^    |                 ^                   |
@@ -22,6 +22,7 @@ from app.config import Settings, get_settings
 from app.graph import routing
 from app.graph.nodes import terminal
 from app.graph.nodes.analysis import analyse_market
+from app.graph.nodes.brief import BriefNodes
 from app.graph.nodes.clarification import ClarificationNodes
 from app.graph.nodes.extraction import ExtractionNodes
 from app.graph.nodes.planning import PlanningNodes
@@ -44,6 +45,7 @@ def build_graph(
     retrieval = RetrievalNodes(llm, settings, jobs_source or build_jobs_source(settings))
     relevance = RelevanceNodes(llm, settings)
     extraction = ExtractionNodes(llm, settings)
+    brief = BriefNodes(llm, settings)
 
     g = StateGraph(ScoutState)
     g.add_node("intake", clar.intake)
@@ -58,6 +60,7 @@ def build_graph(
     g.add_node("start_analysis", extraction.start_analysis)
     g.add_node("extract_skill_batch", extraction.extract_skill_batch)
     g.add_node("analyse", analyse_market)
+    g.add_node("write_brief", brief.write_brief)
     g.add_node("no_data", terminal.no_data)
     g.add_node("fail", terminal.fail)
     g.add_node("cancel", terminal.cancel)
@@ -82,7 +85,8 @@ def build_graph(
     g.add_edge("broaden_search", "fetch_postings")
     g.add_conditional_edges("start_analysis", extraction.dispatch_skill_batches, ["extract_skill_batch", "analyse"])
     g.add_edge("extract_skill_batch", "analyse")
-    g.add_edge("analyse", END)
+    g.add_edge("analyse", "write_brief")
+    g.add_edge("write_brief", END)
     g.add_edge("no_data", END)
     g.add_edge("fail", END)
     g.add_edge("cancel", END)
