@@ -58,7 +58,7 @@ def make_runner(script, settings, checkpointer=None):
     settings = Settings(_env_file=None, adzuna_app_id="test-id", adzuna_app_key="test-key")
     llm = FakeLLMWithTools(script, tool_turns=[[{"args": {"query": "Data Analyst"}}]])
     api = MockAdzuna(default=[adzuna_record(i, company=f"Employer {i}") for i in range(40)])
-    graph = build_graph(llm, settings, checkpointer or InMemorySaver(), jobs_client=api.client(settings))
+    graph = build_graph(llm, settings, checkpointer or InMemorySaver(), jobs_source=api.client(settings))
     return ScoutRunner(graph), llm
 
 

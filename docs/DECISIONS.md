@@ -7,7 +7,7 @@
 | D3 | 2026-12-14 | Broadening stays inside the requested city: new related titles (model-chosen) and a date window that doubles per retry (30 → 60 → 90 days). The `distance` radius is **not** used | Adzuna's radius returns nearby towns (e.g. Hosur for Bangalore), which breaks the handoff's "never leave the city" rule; every posting also passes a strict city filter | Implemented (Phase 3, revised) |
 | D4 | 2026-12-14 | The LLM extracts per-posting facts; Python computes every statistic | Traceability of every number | Agreed |
 | D5 | 2026-12-14 | At most 2 clarification rounds, then proceed with assumptions recorded in the run notes | Covers the "vague answer" edge case without an infinite loop | Implemented (Phase 2) |
-| D6 | 2026-12-14 | Jobs API is Adzuna; the UI and report carry an Adzuna attribution | Recommended by the assignment; required by Adzuna's terms | Pending live check (India) |
+| D6 | 2026-12-14 | Primary jobs API is Adzuna; the UI and report carry an Adzuna attribution | Recommended by the assignment; required by Adzuna's terms. The plan page confirms Search (IN) and Search (US) | India confirmed. The account is on "Pending activation: 25 test calls"; free activation requested by email |
 | D8 | 2026-12-14 | ~~LLM: Claude via langchain-anthropic~~ Superseded by D20 | User has no Anthropic key | Superseded |
 | D9 | 2026-12-14 | Frontend: React + Vite + TypeScript + Tailwind; backend: FastAPI | User choice | Agreed |
 | D10 | 2026-12-14 | Git-ignore `.claude/` and `skills-lock.json` | Keep the public repo focused | Agreed |
@@ -27,17 +27,22 @@
 | D24 | 2026-12-14 | Dedupe has two layers: the same Adzuna id (state reducer plus processing) and cross-posts (same normalized employer + title + location; with no employer, a description prefix is added) | Duplicate listings must not count as independent demand | Implemented |
 | D25 | 2026-12-14 | Adzuna errors are classified (auth, rate_limit, timeout, server, bad_request, network). Retryable kinds back off exponentially, honouring Retry-After, up to 3 attempts. An auth error stops the round and skips the retries; other failures are logged per call and the round continues | Rate limits, timeouts and errors must not crash the run | Implemented |
 | D26 | 2026-12-14 | Until relevance exists (Phase 4), the sufficiency check counts every unique in-scope posting; afterwards it counts only relevant ones (`count_in_scope`) | Lets the retry loop be built and tested now | Interim |
+| D27 | 2026-12-14 | Stay on Adzuna's free tier (25 calls in total). A persistent `CallBudget` counts every real HTTP request, retries included, and refuses calls past `ADZUNA_CALL_BUDGET`. The call cap drops to 3 per round | The user chose the free tier; a run must never silently exceed the quota | Implemented |
+| D28 | 2026-12-14 | `CachedSource` replays identical searches from a git-ignored local cache (72 h TTL) and records `cached=true` on the tool call | Development reruns cost no API calls; third-party data is never committed | Implemented |
+| D29 | 2026-12-14 | Jooble is a backup source behind the same `search_jobs` tool. `FallbackSource` switches only on budget, auth or rate-limit errors (not on timeouts). Every tool call records which provider answered | The user asked for a backup; the graph and prompts stay unchanged | Implemented. The API contract is **unverified**: Jooble publishes no docs, so it follows their sample code, parses defensively and needs a key from their form |
+| D30 | 2026-12-14 | Jooble salary is free text: it is kept verbatim (`SalaryInfo.raw_text`), parsed in Phase 5, and treated as not predicted | Never present a guessed number as employer-disclosed | Parsing pending (Phase 5) |
+| D31 | 2026-12-14 | Gemini verified live: the key works, both aliases (`gemini-flash-latest`, `gemini-flash-lite-latest`) resolve, and structured output is valid on both | Moving aliases keep up with model updates without code changes | Verified |
 | D7 | 2026-12-14 | Copy the Incubyte project's `.claude/skills` (41), agents and impeccable hooks into this project | User request | Done |
 
 ## Status
-- **Completed:** Phases 0–3 (foundation, HITL graph, Adzuna retrieval and retry loop); 78 tests passing
+- **Completed:** Phases 0–3, plus job-source resilience (Jooble backup, budget, cache); 98 tests passing
 - **Remaining:** Phases 4–8 (`analyse` is a placeholder until Phases 4–6)
 - **Known bugs:** none
-- **Technical risks:** Adzuna India coverage, real field shapes and rate limits not yet verified live (run `scripts.check_adzuna` once keys exist); the Gemini model aliases, free-tier quotas and structured-output behaviour are not yet verified live; prompts are tested only with a scripted LLM so far
+- **Technical risks:** only 25 Adzuna calls until activation, which threatens the live interview demo; Adzuna's real field shapes are not yet seen (`scripts.check_jobs` costs 1 call); the Jooble contract is unverified; Gemini free-tier quotas are unknown under batch load; prompts are tested only with a scripted LLM so far
 
 ## Commands
 - Backend tests: `cd backend; .venv\Scripts\python -m pytest`
 - Backend server: `cd backend; .venv\Scripts\python -m uvicorn app.main:app --reload --port 8000`
 - Frontend: `cd frontend; npm run dev` (port 5173)
-- Live checks (need keys): `cd backend; .venv\Scripts\python -m scripts.check_llm` and `.venv\Scripts\python -m scripts.check_adzuna`
-- **Open decisions:** none. Waiting on the user's Adzuna and Anthropic keys in `.env`
+- Live checks (need keys): `cd backend; .venv\Scripts\python -m scripts.check_llm` and `.venv\Scripts\python -m scripts.check_jobs --provider adzuna` (1 call) and `--provider jooble`
+- **Open decisions:** none. Waiting on the Adzuna keys in `.env`, Adzuna's reply about activation, and a Jooble key (optional). No GitHub remote yet

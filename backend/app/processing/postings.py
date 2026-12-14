@@ -4,12 +4,15 @@ Order of operations (each step is counted so the brief can report it):
 1. normalize  - parse fields, strip HTML, keep the raw record; drop unusable records
 2. location   - drop postings outside the requested city/region
 3. date       - drop postings older than the round's max_days_old (defensive; the API filters too)
-4. dedupe     - same Adzuna id, or the same employer + title + location (a cross-post)
+4. dedupe     - same source id, or the same employer + title + location (a cross-post, also
+                across providers)
 """
 
 from __future__ import annotations
 
+import hashlib
 import logging
+import re
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -33,11 +36,15 @@ class ProcessResult(BaseModel):
         self.excluded[reason] = self.excluded.get(reason, 0) + 1
 
 
+_FRACTION = re.compile(r"(\.\d{6})\d+")
+
+
 def parse_created(value: Any) -> datetime | None:
     if not isinstance(value, str) or not value:
         return None
     try:
-        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        # Jooble sends 7 fractional digits ("...T00:00:00.0000000"); trim to microseconds.
+        dt = datetime.fromisoformat(_FRACTION.sub(r"\1", value.strip()).replace("Z", "+00:00"))
     except ValueError:
         return None
     return dt if dt.tzinfo else dt.replace(tzinfo=UTC)
@@ -51,7 +58,14 @@ def _float(value: Any) -> float | None:
     return f if f > 0 else None
 
 
-def normalize_record(raw: dict, *, query: str, fetch_round: int, country: str) -> Posting | None:
+def normalize_record(raw: dict, *, query: str, fetch_round: int, country: str, provider: str = "adzuna") -> Posting | None:
+    """Map one source record to a Posting, or None if it is unusable."""
+    if provider == "jooble":
+        return normalize_jooble_record(raw, query=query, fetch_round=fetch_round, country=country)
+    return normalize_adzuna_record(raw, query=query, fetch_round=fetch_round, country=country)
+
+
+def normalize_adzuna_record(raw: dict, *, query: str, fetch_round: int, country: str) -> Posting | None:
     """Map one Adzuna result to a Posting, or None if it has no id or title."""
     source_id = str(raw.get("id") or "").strip()
     title = clean_text(raw.get("title"))
@@ -91,6 +105,39 @@ def normalize_record(raw: dict, *, query: str, fetch_round: int, country: str) -
     )
 
 
+def normalize_jooble_record(raw: dict, *, query: str, fetch_round: int, country: str) -> Posting | None:
+    """Map one Jooble result to a Posting. Jooble gives salary as free text (no estimate flag), so
+    amounts are parsed later in compensation analysis and the text is kept verbatim. When no id is
+    present, a hash of the link gives a stable one."""
+    title = clean_text(raw.get("title"))
+    link = raw.get("link")
+    source_id = str(raw.get("id") or "").strip() or (hashlib.sha1(link.encode()).hexdigest()[:16] if link else "")
+    if not source_id or not title:
+        return None
+    company = clean_text(raw.get("company")) or None
+    location = clean_text(raw.get("location")) or None
+    salary_text = clean_text(raw.get("salary")) or None
+    return Posting(
+        posting_id=f"jbl_{source_id}",
+        source="jooble",
+        source_id=source_id,
+        url=link,
+        title=title,
+        normalized_title=normalize_title(title),
+        company=company,
+        normalized_company=normalize_company(company),
+        location=location,
+        location_area=[part.strip() for part in (location or "").split(",") if part.strip()],
+        created_at=parse_created(raw.get("updated")),
+        description=clean_text(raw.get("snippet")),
+        contract_time=clean_text(raw.get("type")) or None,
+        salary=SalaryInfo(raw_text=salary_text, currency=currency_for_country(country, "INR")),
+        found_by_query=query,
+        fetch_round=fetch_round,
+        raw=raw,
+    )
+
+
 def dedupe_key(p: Posting) -> tuple:
     """Content key for cross-posted listings. Employer + title + location identifies the same
     opening; when the employer is unknown we add a description prefix so unrelated anonymous
@@ -119,7 +166,9 @@ def process_batch(
 
     for item in batch:
         raw, query = item.get("record") or {}, item.get("query", "")
-        posting = normalize_record(raw, query=query, fetch_round=fetch_round, country=plan.country_code)
+        posting = normalize_record(
+            raw, query=query, fetch_round=fetch_round, country=plan.country_code, provider=item.get("provider", "adzuna")
+        )
         if posting is None:
             result.exclude("missing id or title")
             continue

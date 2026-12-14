@@ -54,8 +54,8 @@ def route_after_sufficiency(state: ScoutState) -> Literal["analyse", "broaden_se
     if found >= plan.min_relevant_postings:
         return "analyse"
     attempts = state.get("search_attempts") or []
-    if found == 0 and attempts and any((c.error or "").startswith("auth") for c in attempts[-1].tool_calls):
-        return "no_data"  # bad/missing credentials: broadening cannot help
+    if found == 0 and attempts and any((c.error or "").startswith(("auth", "budget")) for c in attempts[-1].tool_calls):
+        return "no_data"  # no usable credentials or quota: broadening cannot help
     if state.get("search_round", 0) < plan.max_retries:
         return "broaden_search"
     return "analyse" if found > 0 else "no_data"

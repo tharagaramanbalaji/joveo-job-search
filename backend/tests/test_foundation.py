@@ -50,7 +50,7 @@ def test_retries_capped_at_two_per_assignment():
 def test_missing_credentials_reports_names_not_values():
     s = make_settings(google_api_key="AIzaRealKeyValue", adzuna_app_id="change-me")
     missing = s.missing_credentials()
-    assert missing == ["ADZUNA_APP_ID", "ADZUNA_APP_KEY"]
+    assert missing == ["ADZUNA_APP_ID", "ADZUNA_APP_KEY", "JOOBLE_API_KEY"]
     assert "AIzaRealKeyValue" not in repr(s)
 
 

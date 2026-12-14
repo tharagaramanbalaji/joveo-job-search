@@ -33,3 +33,6 @@ Thumbs.db
 
 # Assessment brief must never be committed
 *Assessment*.pdf
+
+# Local jobs API response cache and call counter (third-party data: never commit)
+backend/.cache/

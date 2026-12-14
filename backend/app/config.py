@@ -39,6 +39,18 @@ class Settings(BaseSettings):
     adzuna_base_url: str = "https://api.adzuna.com/v1/api"
     adzuna_timeout_seconds: float = Field(15.0, gt=0, le=120)
     adzuna_results_per_page: int = Field(50, ge=1, le=50)
+    adzuna_call_budget: int = Field(25, ge=0, description="Max real Adzuna calls ever made from this machine; 0 = unlimited")
+
+    # --- Jooble (backup source) ---
+    jooble_api_key: SecretStr | None = None
+    jooble_base_url: str = "https://jooble.org/api"
+    jooble_timeout_seconds: float = Field(15.0, gt=0, le=120)
+
+    # --- Job source composition ---
+    jobs_providers: str = Field("adzuna,jooble", description="Ordered, comma-separated; later ones are fallbacks")
+    jobs_cache_enabled: bool = True
+    jobs_cache_ttl_hours: float = Field(72, ge=0)
+    jobs_cache_dir: Path = REPO_ROOT / "backend" / ".cache"
 
     # --- Research defaults (handoff section 6; configurable) ---
     target_postings: int = Field(50, alias="SCOUT_TARGET_POSTINGS", ge=10, le=500)
@@ -46,7 +58,7 @@ class Settings(BaseSettings):
     initial_days: int = Field(30, alias="SCOUT_INITIAL_DAYS", ge=1, le=365)
     max_search_retries: int = Field(2, alias="SCOUT_MAX_SEARCH_RETRIES", ge=0, le=2)
     max_clarification_rounds: int = Field(2, alias="SCOUT_MAX_CLARIFICATION_ROUNDS", ge=1, le=3)
-    max_tool_calls_per_round: int = Field(6, alias="SCOUT_MAX_TOOL_CALLS_PER_ROUND", ge=1, le=20)
+    max_tool_calls_per_round: int = Field(3, alias="SCOUT_MAX_TOOL_CALLS_PER_ROUND", ge=1, le=20)
     extraction_batch_size: int = Field(15, alias="SCOUT_EXTRACTION_BATCH_SIZE", ge=5, le=25)
     default_currency: str = Field("INR", alias="SCOUT_DEFAULT_CURRENCY", min_length=3, max_length=3)
 
@@ -65,18 +77,29 @@ class Settings(BaseSettings):
         return self
 
     @property
+    def jobs_provider_list(self) -> list[str]:
+        return [p.strip().lower() for p in self.jobs_providers.split(",") if p.strip()]
+
+    @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
 
     def missing_credentials(self) -> list[str]:
-        """Names of required credentials that are absent. Values are never returned."""
+        """Names of credentials that are absent, for the LLM and each configured jobs provider.
+        Values are never returned."""
         llm_key = "google_api_key" if self.llm_provider == "google" else "anthropic_api_key"
-        missing = []
-        for name in (llm_key, "adzuna_app_id", "adzuna_app_key"):
-            value = getattr(self, name)
-            if value is None or value.get_secret_value() in ("", "change-me"):
-                missing.append(name.upper())
-        return missing
+        provider_keys = {"adzuna": ("adzuna_app_id", "adzuna_app_key"), "jooble": ("jooble_api_key",)}
+        names = [llm_key] + [k for p in self.jobs_provider_list for k in provider_keys.get(p, ())]
+        return [n.upper() for n in names if not self._has(n)]
+
+    def _has(self, name: str) -> bool:
+        value = getattr(self, name)
+        return value is not None and value.get_secret_value() not in ("", "change-me")
+
+    def has_jobs_source(self) -> bool:
+        """At least one configured provider has complete credentials."""
+        keys = {"adzuna": ("adzuna_app_id", "adzuna_app_key"), "jooble": ("jooble_api_key",)}
+        return any(all(self._has(k) for k in keys.get(p, ("_none",))) for p in self.jobs_provider_list if p in keys)
 
 
 @lru_cache

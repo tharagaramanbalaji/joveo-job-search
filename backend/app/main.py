@@ -23,9 +23,11 @@ app.add_middleware(
 @app.get("/api/health")
 def health() -> dict:
     missing = settings.missing_credentials()
+    llm_ok = not any(m in missing for m in ("GOOGLE_API_KEY", "ANTHROPIC_API_KEY"))
     return {
-        "status": "ok" if not missing else "degraded",
+        "status": "ok" if llm_ok and settings.has_jobs_source() else "degraded",
         "missing_credentials": missing,
+        "jobs_providers": settings.jobs_provider_list,
         "reasoning_model": settings.reasoning_model,
         "extraction_model": settings.extraction_model,
         "jobs_country": settings.adzuna_country,

@@ -20,7 +20,8 @@ from app.llm.client import StructuredLLM
 from app.llm.prompts import FETCH_SYSTEM, FETCH_USER
 from app.processing.postings import process_batch
 from app.schemas import RunStatus, SearchAttempt, SearchPlan, ToolCallRecord
-from app.tools.adzuna import AdzunaClient, AdzunaError, SearchJobsArgs, make_search_jobs_tool
+from app.tools.jobs_base import JobsApiError
+from app.tools.sources import SearchJobsArgs, make_search_jobs_tool
 
 log = logging.getLogger(__name__)
 
@@ -128,11 +129,10 @@ def count_in_scope(state: ScoutState) -> int:
 # ---------------------------------------------------------------------------------------------
 
 class RetrievalNodes:
-    def __init__(self, llm: StructuredLLM, settings: Settings, jobs_client: AdzunaClient):
+    def __init__(self, llm: StructuredLLM, settings: Settings, jobs_source):
         self.llm = llm
         self.settings = settings
-        self.jobs_client = jobs_client
-        self.search_tool = make_search_jobs_tool(jobs_client)
+        self.search_tool = make_search_jobs_tool(jobs_source)
 
     def _ask_model_for_calls(self, state: ScoutState, plan: SearchPlan, round_no: int, days: int, budget: int):
         attempts = state.get("search_attempts", [])
@@ -194,11 +194,15 @@ class RetrievalNodes:
                 )
                 record.returned = len(result["results"])
                 record.total_available = result["count"]
-                raw_batch.extend({"query": args.query, "record": r} for r in result["results"])
-            except AdzunaError as exc:
+                record.provider = result.get("provider") or None
+                record.cached = bool(result.get("cached"))
+                raw_batch.extend(
+                    {"query": args.query, "provider": record.provider or "adzuna", "record": r} for r in result["results"]
+                )
+            except JobsApiError as exc:
                 record.error = f"{exc.kind}: {exc}"
                 attempt.tool_calls.append(record)
-                if exc.kind == "auth":
+                if exc.kind in ("auth", "budget"):
                     errors.append(f"Jobs API: {exc}")
                     break
                 errors.append(f"Jobs API call '{args.query}' p{args.page} failed: {exc}")

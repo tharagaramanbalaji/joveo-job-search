@@ -30,7 +30,7 @@ def list_gemini_models(settings) -> list[str]:
 
 def main() -> int:
     settings = get_settings()
-    missing = [m for m in settings.missing_credentials() if "ADZUNA" not in m]
+    missing = [m for m in settings.missing_credentials() if m in ("GOOGLE_API_KEY", "ANTHROPIC_API_KEY")]
     if missing:
         print(f"Missing: {', '.join(missing)}. Add it to the repo-root .env first.")
         return 1

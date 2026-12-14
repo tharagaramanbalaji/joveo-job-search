@@ -28,7 +28,8 @@ from app.schemas import (
     SearchPlan,
     ToolCallRecord,
 )
-from app.tools.adzuna import AdzunaError, make_search_jobs_tool
+from app.tools.adzuna import AdzunaError
+from app.tools.sources import make_search_jobs_tool
 from tests.conftest import FakeLLMWithTools, MockAdzuna, adzuna_record
 
 PLAN = SearchPlan(role="Data Analyst", title_variants=["Data Analyst", "BI Analyst", "SQL Analyst"], city="Bangalore", country_code="in")
@@ -237,7 +238,7 @@ DRAFT = PlanDraft(title_variants=["Data Analyst", "BI Analyst", "SQL Analyst"], 
 
 def run_to_end(settings, api, tool_turns, approve=True):
     llm = FakeLLMWithTools({"RequestInterpretation": [CLEAR], "PlanDraft": [DRAFT]}, tool_turns=tool_turns)
-    runner = ScoutRunner(build_graph(llm, settings, InMemorySaver(), jobs_client=api.client(settings)))
+    runner = ScoutRunner(build_graph(llm, settings, InMemorySaver(), jobs_source=api.client(settings)))
     view = runner.start(HiringRequest(role="Data Analyst", location="Bangalore"))
     assert view.status == RunStatus.AWAITING_PLAN_APPROVAL
     return runner.resume(view.thread_id, approve), llm

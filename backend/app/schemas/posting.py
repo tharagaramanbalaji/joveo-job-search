@@ -13,6 +13,7 @@ from app.schemas.common import Confidence, SalaryPeriod, Seniority
 class SalaryInfo(BaseModel):
     """Salary as the source gave it, plus an INR/year figure only where conversion is defensible."""
 
+    raw_text: str | None = Field(None, description="Salary exactly as written, when the source gives text (e.g. Jooble)")
     raw_min: float | None = None
     raw_max: float | None = None
     currency: str | None = None

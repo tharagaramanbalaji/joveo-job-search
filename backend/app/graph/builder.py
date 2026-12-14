@@ -23,19 +23,19 @@ from app.graph.nodes.planning import PlanningNodes
 from app.graph.nodes.retrieval import RetrievalNodes
 from app.graph.state import ScoutState
 from app.llm.client import StructuredLLM
-from app.tools.adzuna import AdzunaClient
+from app.tools.sources import build_jobs_source
 
 
 def build_graph(
     llm: StructuredLLM,
     settings: Settings | None = None,
     checkpointer: BaseCheckpointSaver | None = None,
-    jobs_client: AdzunaClient | None = None,
+    jobs_source=None,
 ):
     settings = settings or get_settings()
     clar = ClarificationNodes(llm, settings)
     planning = PlanningNodes(llm, settings)
-    retrieval = RetrievalNodes(llm, settings, jobs_client or AdzunaClient(settings))
+    retrieval = RetrievalNodes(llm, settings, jobs_source or build_jobs_source(settings))
 
     g = StateGraph(ScoutState)
     g.add_node("intake", clar.intake)

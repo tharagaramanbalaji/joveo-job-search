@@ -59,6 +59,8 @@ class ToolCallRecord(BaseModel):
     page: int
     max_days_old: int
     source: str = Field("llm", description="'llm' if the model chose this call, 'fallback' if Python did")
+    provider: str | None = Field(None, description="Jobs API that answered: adzuna or jooble")
+    cached: bool = Field(False, description="Replayed from the local cache instead of calling the API")
     returned: int = 0
     total_available: int | None = Field(None, description="Adzuna's total match count for the query")
     error: str | None = None
