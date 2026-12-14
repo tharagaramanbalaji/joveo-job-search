@@ -44,7 +44,8 @@ class Settings(BaseSettings):
 
     # --- Jooble (backup source) ---
     jooble_api_key: SecretStr | None = None
-    jooble_base_url: str = "https://jooble.org/api"
+    # Jooble runs one site per country; keys are scoped per site (live: us. works, in. returned 403).
+    jooble_base_url: str = "https://{country}.jooble.org/api"
     jooble_timeout_seconds: float = Field(15.0, gt=0, le=120)
 
     # --- Job source composition ---

@@ -61,7 +61,7 @@ def test_jooble_posts_expected_body_and_parses(jooble_settings):
 
     page = jooble_client(jooble_settings, handler).search(country="in", what="data analyst", where="Bangalore", page=2, max_days_old=30)
     req = seen[0]
-    assert req.method == "POST" and req.url.path == "/api/jbl-secret"
+    assert req.method == "POST" and req.url.host == "in.jooble.org" and req.url.path == "/api/jbl-secret"
     assert json.loads(req.content) == {"keywords": "data analyst", "location": "Bangalore", "page": "2", "datecreatedfrom": "2026-11-14"}
     assert page.count == 321 and len(page.results) == 1 and page.provider == "jooble"
 
@@ -88,8 +88,15 @@ def test_jooble_without_key_raises_auth_without_calling(settings):
     assert calls == []
 
 
+def test_jooble_uses_the_country_site(jooble_settings):
+    hosts = []
+    client = jooble_client(jooble_settings, lambda r: hosts.append(r.url.host) or httpx.Response(200, json={"totalCount": 0, "jobs": []}))
+    client.search(country="US", what="software engineer", where="Austin")
+    assert hosts == ["us.jooble.org"]
+
+
 def test_jooble_key_in_url_is_redacted():
-    assert "jbl-secret" not in redact("POST https://jooble.org/api/jbl-secret failed")
+    assert "jbl-secret" not in redact("POST https://us.jooble.org/api/jbl-secret failed")
 
 
 # ---------- Jooble normalization ----------
@@ -236,3 +243,11 @@ def test_missing_credentials_cover_configured_providers():
     assert s.missing_credentials() == ["ADZUNA_APP_ID", "ADZUNA_APP_KEY"]
     assert s.has_jobs_source()
     assert not Settings(_env_file=None).has_jobs_source()
+
+
+def test_cache_key_changes_when_jooble_host_changes(tmp_path):
+    a = Settings(_env_file=None, jooble_api_key="k", jooble_base_url="https://jooble.org/api")
+    b = Settings(_env_file=None, jooble_api_key="k")
+    pa = CachedSource(JoobleClient(a), tmp_path, 1)._key({"what": "x"})
+    pb = CachedSource(JoobleClient(b), tmp_path, 1)._key({"what": "x"})
+    assert pa != pb

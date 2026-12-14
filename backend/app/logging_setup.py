@@ -15,7 +15,7 @@ _REDACTIONS = [
     (re.compile(r"sk-ant-[A-Za-z0-9_\-]+"), "sk-ant-***"),
     (re.compile(r"AIza[0-9A-Za-z_\-]{20,}"), "AIza***"),  # Google / Gemini API keys
     (re.compile(r"AQ\.[0-9A-Za-z_\-]{20,}"), "AQ.***"),  # Google access-token style keys
-    (re.compile(r"(jooble\.org/api/)[^/\s\"'?]+", re.IGNORECASE), r"\1***"),  # Jooble key in URL path
+    (re.compile(r"(jooble\.org/api/)[^/\s\"'?]+", re.IGNORECASE), r"\1***"),  # any country host  # Jooble key in URL path
     (re.compile(r"(x-api-key[\"']?\s*[:=]\s*[\"']?)[^\s\"',}]+", re.IGNORECASE), r"\1***"),
 ]
 

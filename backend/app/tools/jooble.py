@@ -1,10 +1,11 @@
 """Jooble jobs API client (backup source).
 
-UNVERIFIED CONTRACT: Jooble does not publish its API reference; keys are issued through the form
-at https://jooble.org/api/about. The request/response shape below follows Jooble's widely used
-sample code (POST https://jooble.org/api/{key}; JSON body with keywords/location/page;
-response {totalCount, jobs[]}). Parsing is defensive: unknown or missing fields are tolerated.
-Verify with ``python -m scripts.check_jobs --provider jooble`` once a key is issued.
+Contract verified live on 2026-12-14 (Jooble publishes no API reference):
+* POST https://{country}.jooble.org/api/{key} with JSON {keywords, location, page, datecreatedfrom}
+* response {totalCount, jobs[]}, job fields: id, title, location, company, salary (free text such
+  as "$153.2k - $269.2k"), snippet, updated, type, source, link; 30 jobs per page.
+* Keys are scoped to country sites: a US key returned real Austin data from us.jooble.org and
+  HTTP 403 from in.jooble.org; the generic jooble.org host found no city-level results.
 
 Jooble's general terms restrict republishing site content, so fetched data is only cached
 locally (git-ignored) and never committed.
@@ -22,6 +23,11 @@ from app.tools.jobs_base import JobsApiError, JobsPage, send_with_retries
 
 class JoobleClient:
     name = "jooble"
+
+    @property
+    def cache_tag(self) -> str:
+        # The host decides which country site answers, so it must be part of the cache key.
+        return f"base={self.settings.jooble_base_url}"
 
     def __init__(
         self,
@@ -60,7 +66,8 @@ class JoobleClient:
         if max_days_old:
             today = self._today or datetime.now(UTC).date()
             body["datecreatedfrom"] = (today - timedelta(days=max_days_old)).isoformat()
-        url = f"{self.settings.jooble_base_url.rstrip('/')}/{self.settings.jooble_api_key.get_secret_value()}"
+        base = self.settings.jooble_base_url.format(country=country.lower()).rstrip("/")
+        url = f"{base}/{self.settings.jooble_api_key.get_secret_value()}"
 
         def parse(response: httpx.Response) -> JobsPage:
             data = response.json()
